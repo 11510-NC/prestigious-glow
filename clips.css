@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Short videos ("clips") section. Every class and id starts with "clips-".
+   Uses the page's :root variables, with fallbacks in case they are missing.
+   ========================================================================== */
+
+#clips { overflow-x: hidden; overflow-x: clip; }
+
+.clips-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.clips-top .section-head { margin-bottom: 26px; }
+
+/* Previous / next (desktop only) */
+.clips-nav { display: none; flex: none; gap: 10px; margin-bottom: 26px; }
+@media (min-width: 861px) { .clips-nav { display: flex; } }
+.clips-nav-btn {
+  width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid var(--ink, #0b3d1e); background: transparent; color: var(--ink, #0b3d1e);
+  cursor: pointer; transition: background .15s ease, color .15s ease, opacity .15s ease, transform .15s ease;
+}
+.clips-nav-btn:hover { background: var(--ink, #0b3d1e); color: #fff; transform: translateY(-1px); }
+.clips-nav-btn[aria-disabled="true"] { opacity: .3; cursor: default; background: transparent; color: var(--ink, #0b3d1e); transform: none; }
+.clips-nav-btn:focus-visible { outline: 3px solid var(--sky-deep, #1a7a3c); outline-offset: 3px; }
+
+/* The reel row */
+.clips-row {
+  list-style: none; margin: 0 -20px; padding: 6px 20px 24px;
+  display: flex; gap: 18px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-padding: 0 20px;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: var(--sky, #bfe0c8) transparent;
+}
+.clips-row::-webkit-scrollbar { height: 6px; }
+.clips-row::-webkit-scrollbar-thumb { background: var(--sky, #bfe0c8); border-radius: 999px; }
+.clips-row:focus-visible { outline: 3px solid var(--sky-deep, #1a7a3c); outline-offset: 2px; border-radius: var(--radius, 18px); }
+
+/* One reel (9:16) */
+.clips-card {
+  position: relative; flex: 0 0 auto;
+  width: min(72vw, 280px); aspect-ratio: 9 / 16;
+  border-radius: var(--radius, 18px); overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, #1a7a3c 0%, #0b3d1e 100%);
+  box-shadow: 0 16px 34px rgba(11, 61, 30, .18), 0 0 0 1px rgba(11, 61, 30, .08);
+  scroll-snap-align: start;
+  color: #fff;
+}
+@supports not (aspect-ratio: 1) { .clips-card { height: calc(min(72vw, 280px) * 16 / 9); } }
+
+.clips-stage { position: absolute; inset: 0; z-index: 0; }
+.clips-ready .clips-stage { cursor: pointer; }
+.clips-art, .clips-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.clips-video { object-fit: cover; background: #0b3d1e; }
+
+/* Scroll-in, matching the page's reveal feel */
+.clips-ready .clips-card { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.clips-ready .clips-card.clips-in { opacity: 1; transform: none; }
+.clips-ready .clips-card:nth-child(2) { transition-delay: .08s; }
+.clips-ready .clips-card:nth-child(3) { transition-delay: .16s; }
+.clips-ready .clips-card:nth-child(4) { transition-delay: .24s; }
+
+/* "Animated demo" label */
+.clips-badge {
+  position: absolute; z-index: 2; top: 14px; left: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px 5px 9px; border-radius: 999px;
+  background: rgba(11, 61, 30, .78); color: #fff;
+  font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.4;
+  pointer-events: none;
+}
+.clips-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold, #c9a14a); }
+
+/* Player buttons */
+.clips-btn {
+  position: absolute; z-index: 3; top: 8px; right: 8px;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: none; place-items: center;
+  background: rgba(11, 61, 30, .78); color: #fff; cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.clips-ready .clips-btn { display: grid; }
+.clips-btn:hover { background: #0b3d1e; transform: scale(1.05); }
+.clips-btn:focus-visible, .clips-cta:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--gold, #c9a14a); }
+.clips-mute { right: 58px; }
+.clips-btn .clips-ico-play, .clips-btn .clips-ico-muted { display: block; }
+.clips-btn .clips-ico-pause, .clips-btn .clips-ico-unmuted { display: none; }
+.clips-is-playing .clips-btn .clips-ico-play { display: none; }
+.clips-is-playing .clips-btn .clips-ico-pause { display: block; }
+.clips-is-unmuted .clips-btn .clips-ico-muted { display: none; }
+.clips-is-unmuted .clips-btn .clips-ico-unmuted { display: block; }
+
+/* Big centre play mark, shown while a clip is paused by the visitor */
+.clips-bigplay {
+  position: absolute; z-index: 2; left: 50%; top: 42%;
+  width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
+  display: none; place-items: center; padding-left: 4px;
+  background: rgba(255, 255, 255, .94); color: var(--ink, #0b3d1e);
+  box-shadow: 0 10px 28px rgba(11, 61, 30, .3);
+  opacity: 0; transform: scale(.8); transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.clips-ready .clips-bigplay { display: grid; }
+.clips-is-paused .clips-bigplay { opacity: 1; transform: none; }
+
+/* Title, caption and quote link over a scrim */
+.clips-scrim {
+  position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+  padding: 72px 16px 20px;
+  background: linear-gradient(to top, rgba(6, 36, 18, .95) 0%, rgba(6, 36, 18, .86) 70%, rgba(6, 36, 18, 0) 100%);
+  pointer-events: none;
+}
+.clips-title { font-size: 1.15rem; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(6, 36, 18, .8); }
+.clips-caption { margin: 5px 0 12px; font-size: .85rem; line-height: 1.45; color: #e3f0e6; }
+.clips-cta {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: #fff; color: var(--ink, #0b3d1e);
+  font-weight: 600; font-size: .88rem; text-decoration: none;
+  transition: background .15s ease, transform .15s ease;
+}
+.clips-cta:hover { background: var(--sky, #bfe0c8); transform: translateY(-1px); }
+
+/* Thin loop progress bar */
+.clips-progress { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .26); display: none; }
+.clips-ready .clips-progress { display: block; }
+.clips-progress-fill { display: block; height: 100%; background: var(--gold, #c9a14a); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+
+/* Shown instead of the row when the animations cannot run (no JavaScript, or clips.js did not load) */
+.clips-nojs { display: none; color: var(--ink-soft, #4b6455); }
+.clips-nojs a { color: var(--sky-deep, #1a7a3c); font-weight: 500; }
+html:not(.js) #clips .clips-row, #clips.clips-failed .clips-row { display: none; }
+html:not(.js) #clips .clips-nojs, #clips.clips-failed .clips-nojs { display: block; }
+
+@media (max-width: 860px) {
+  .clips-top .section-head { margin-bottom: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clips-ready .clips-card { opacity: 1; transform: none; transition: none; }
+  .clips-btn, .clips-cta, .clips-nav-btn, .clips-bigplay { transition: none; }
+  .clips-btn:hover, .clips-cta:hover, .clips-nav-btn:hover { transform: none; }
+}

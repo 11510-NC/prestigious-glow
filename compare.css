@@ -1,0 +1,217 @@
+/* Before / after illustration slider. Every selector is prefixed "compare-". */
+
+.compare-section {
+  /* Flows out of a tinted section above into a white one below. Add .compare-plain for flat white. */
+  background: linear-gradient(180deg, var(--sky-pale, #eef7f0) 0%, var(--paper, #fff) 78%);
+  overflow: hidden;
+}
+.compare-section.compare-plain { background: var(--paper, #fff); }
+
+.compare-honest {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft, #4b6455);
+  background: var(--paper, #fff);
+  border: 1px solid var(--line, #d6e6da);
+  border-radius: 999px;
+  padding: 1px 10px;
+  white-space: nowrap;
+}
+
+.compare-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.compare-main { min-width: 0; }
+
+/* Scene tabs */
+.compare-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.compare-tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 9px 20px;
+  font: inherit; font-weight: 600; font-size: 0.95rem;
+  color: var(--ink, #0b3d1e);
+  background: var(--paper, #fff);
+  border: 1.5px solid var(--line, #d6e6da);
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.compare-tab svg { flex: none; max-width: none; }
+.compare-tab:hover { border-color: var(--sky-deep, #1a7a3c); }
+.compare-tab[aria-selected="true"] {
+  background: var(--ink, #0b3d1e); border-color: var(--ink, #0b3d1e); color: #fff;
+}
+.compare-tab:focus-visible {
+  outline: 3px solid var(--sky-deep, #1a7a3c);
+  outline-offset: 3px;
+}
+.compare-grip:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--ink, #0b3d1e);
+}
+
+/* Stage */
+.compare-figure { margin: 0; }
+.compare-stage {
+  position: relative;
+  aspect-ratio: 800 / 540;
+  border-radius: var(--radius, 18px);
+  box-shadow: 0 24px 56px rgba(11, 61, 30, .16);
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: ew-resize;
+}
+@supports not (aspect-ratio: 1) {
+  .compare-stage { height: 0; padding-bottom: 67.5%; }
+}
+.compare-clip {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  border: 1px solid var(--line, #d6e6da);
+  background: #c5cabd;
+  isolation: isolate;
+}
+.compare-scene { position: absolute; inset: 0; }
+.compare-scene:not([hidden]) { animation: compare-fade .35s ease both; }
+.compare-layer {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+}
+/* The clean view sits on top and is revealed to the right of the handle. */
+.compare-after {
+  -webkit-clip-path: inset(0 0 0 calc(var(--compare-pos, 50) * 1%));
+  clip-path: inset(0 0 0 calc(var(--compare-pos, 50) * 1%));
+}
+
+.compare-label {
+  position: absolute; top: 12px; z-index: 2;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 999px;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.compare-label-before { left: 12px; background: rgba(11, 61, 30, .78); color: #fff; }
+.compare-label-after { right: 12px; background: rgba(255, 255, 255, .92); color: var(--ink, #0b3d1e); border: 1px solid var(--line, #d6e6da); }
+.compare-stage[data-compare-edge="start"] .compare-label-before,
+.compare-stage[data-compare-edge="end"] .compare-label-after { opacity: 0; }
+
+/* Handle: a full-width rail moved with a transform, so only transform changes while dragging. */
+.compare-handle {
+  position: absolute; inset: 0; z-index: 3;
+  pointer-events: none;
+  transform: translate3d(calc(var(--compare-pos, 50) * 1%), 0, 0);
+  will-change: transform;
+}
+.compare-line {
+  position: absolute; top: 0; bottom: 0; left: -2px; width: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 61, 30, .25), 0 0 14px rgba(11, 61, 30, .3);
+}
+.compare-grip {
+  position: absolute; top: 50%; left: 0;
+  width: 48px; height: 48px; margin: -24px 0 0 -24px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink, #0b3d1e);
+  border: 2px solid var(--ink, #0b3d1e);
+  box-shadow: 0 6px 18px rgba(11, 61, 30, .3);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: background .15s ease, color .15s ease;
+}
+.compare-grip svg { max-width: none; }
+.compare-grip:hover,
+.compare-stage.compare-dragging .compare-grip { background: var(--ink, #0b3d1e); color: #fff; }
+.compare-stage.compare-dragging,
+.compare-stage.compare-dragging .compare-grip { cursor: grabbing; }
+
+/* Eased moves for taps and keys only, never while dragging. */
+.compare-stage.compare-smooth .compare-handle { transition: transform .28s ease; }
+.compare-stage.compare-smooth .compare-after { transition: clip-path .28s ease, -webkit-clip-path .28s ease; }
+
+.compare-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--ink-soft, #4b6455);
+}
+
+/* Sparkles and light: static until the stage is on screen (.compare-live set by JS). */
+.compare-spark {
+  fill: #fff; stroke: var(--gold, #c9a14a); stroke-width: 1.4; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: center;
+  animation: compare-twinkle 3.2s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.compare-spark-1 { animation-delay: -0.2s; }
+.compare-spark-2 { animation-delay: -1s; }
+.compare-spark-3 { animation-delay: -1.8s; }
+.compare-spark-4 { animation-delay: -2.6s; }
+.compare-beam { animation: compare-glow 6s ease-in-out infinite; animation-play-state: paused; }
+.compare-live .compare-spark,
+.compare-live .compare-beam { animation-play-state: running; }
+
+@keyframes compare-twinkle {
+  0%, 100% { opacity: .95; transform: scale(1) rotate(0deg); }
+  50% { opacity: .15; transform: scale(.45) rotate(45deg); }
+}
+@keyframes compare-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .6; }
+}
+@keyframes compare-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Benefits + call to action */
+.compare-side { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.compare-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.compare-point {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--paper, #fff);
+  border: 1px solid var(--line, #d6e6da);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.compare-ico {
+  flex: none; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--sky-pale, #eef7f0);
+  color: var(--sky-deep, #1a7a3c);
+}
+.compare-ico svg { width: 24px; height: 24px; }
+.compare-point strong { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.compare-point p { margin-top: 2px; font-size: 0.92rem; color: var(--ink-soft, #4b6455); line-height: 1.5; }
+.compare-cta { display: grid; gap: 10px; justify-items: start; }
+.compare-btn { min-height: 48px; }
+.compare-cta-note { font-size: 0.85rem; color: var(--ink-soft, #4b6455); }
+
+@media (max-width: 520px) {
+  .compare-tab { flex: 1 1 0; }
+  .compare-btn { width: 100%; }
+  .compare-label { top: 8px; font-size: 0.66rem; padding: 4px 10px; }
+  .compare-label-before { left: 8px; }
+  .compare-label-after { right: 8px; }
+}
+@media (min-width: 640px) and (max-width: 979px) {
+  .compare-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare-point { flex-direction: column; gap: 10px; }
+}
+@media (min-width: 980px) {
+  .compare-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+  .compare-side { padding-top: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-spark, .compare-beam,
+  .compare-live .compare-spark, .compare-live .compare-beam { animation: none; }
+  .compare-scene:not([hidden]) { animation: none; }
+  .compare-stage.compare-smooth .compare-handle,
+  .compare-stage.compare-smooth .compare-after,
+  .compare-tab, .compare-grip, .compare-label { transition: none; }
+}

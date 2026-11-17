@@ -6,8 +6,8 @@
 <title>Prestigious Glow Cleaning | Home &amp; Office Cleaning in Charlotte, NC</title>
 <meta name="description" content="Prestigious Glow brings freshness and cleanliness to your doorstep. Home and office cleaning in Charlotte, North Carolina. Get a free quote.">
 <meta name="theme-color" content="#0d5527">
-<meta property="og:site_name" content="Prestigious Glow">
-<meta property="og:title" content="Prestigious Glow">
+<meta property="og:site_name" content="Prestigious Glow Cleaning">
+<meta property="og:title" content="Prestigious Glow Cleaning">
 <meta property="og:description" content="We bring freshness and cleanliness to your doorstep.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://528z4b2kgc-ux.github.io/prestigious-glow/banner.png">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0b3d1e;
@@ -65,7 +65,7 @@
     border-bottom: 1px solid var(--line);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .brand { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
   .brand img { height: 48px; width: auto; }
   nav.links { display: flex; align-items: center; gap: 26px; font-size: 0.95rem; }
   nav.links a { text-decoration: none; color: var(--ink-soft); }
@@ -81,7 +81,7 @@
   .btn.primary:hover { background: #12702f; }
   .btn.ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
   .btn.ghost:hover { background: var(--ink); color: #fff; }
-  .menu-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink); }
+  .menu-toggle { display: none; background: none; border: 0; padding: 9px; cursor: pointer; color: var(--ink); }
 
   /* Hero */
   .hero {
@@ -140,11 +140,11 @@
   .strip svg { width: 22px; height: 22px; flex: none; color: var(--sky-deep); }
 
   /* Service extras */
-  .card .more { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 0.9rem; color: var(--sky-deep); text-decoration: none; }
+  .card .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: 0.9rem; color: var(--sky-deep); text-decoration: none; }
   .card .more:hover { text-decoration: underline; }
   .also { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .also span.label { font-weight: 600; margin-right: 4px; }
-  .chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 0.9rem; color: var(--ink); text-decoration: none; }
+  .chip { display: inline-flex; align-items: center; min-height: 44px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 0.9rem; color: var(--ink); text-decoration: none; }
   a.chip:hover { border-color: var(--sky-deep); color: var(--sky-deep); }
 
   /* How it works */
@@ -190,7 +190,8 @@
   /* Mobile quote bar */
   .quote-bar { display: none; }
 
-  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   footer .wrap.top { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.14); }
 
   /* Contact */
@@ -238,9 +239,11 @@
       display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
       background: rgba(255,255,255,.96); border-top: 1px solid var(--line);
-      transform: translateY(110%); transition: transform .25s ease;
+      transform: translateY(110%); visibility: hidden;
+      transition: transform .25s ease, visibility 0s linear .25s;
     }
-    .quote-bar.show { transform: none; }
+    .quote-bar.show { transform: none; visibility: visible; transition-delay: 0s; }
+    html { scroll-padding-bottom: 90px; }
     .quote-bar .btn { width: 100%; }
     footer { padding-bottom: 96px; }
     .menu-toggle { display: block; }
@@ -248,13 +251,28 @@
       display: none; position: absolute; left: 0; right: 0; top: 68px;
       flex-direction: column; align-items: stretch; gap: 0;
       background: #fff; border-bottom: 1px solid var(--line); padding: 8px 20px 18px;
+      max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px);
+      overflow-y: auto; overscroll-behavior: contain;
     }
     nav.links.open { display: flex; }
     nav.links a { padding: 12px 0; }
     nav.links .btn { margin-top: 8px; }
   }
   @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+  /* Integration: module sections */
+  .tint .steps li { background: var(--paper); }
+  .bar .growth-open { display: none; margin-left: auto; min-width: 0; }
+  .bar .growth-open .growth-open-detail { display: none; }
+  @media (min-width: 1200px) { .bar .growth-open { display: inline-flex; } }
+  @media (min-width: 861px) and (max-width: 1040px) { nav.links { gap: 18px; font-size: 0.9rem; } nav.links .btn { padding: 10px 18px; } }
+  @media (min-width: 861px) and (max-width: 920px) { nav.links { gap: 12px; font-size: 0.86rem; } nav.links .btn { padding: 10px 14px; font-size: 0.86rem; } }
+  nav.links a { white-space: nowrap; }
 </style>
+<link rel="stylesheet" href="clips.css">
+<link rel="stylesheet" href="compare.css">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="growth.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -273,23 +291,28 @@
 </head>
 <body>
 
-<div class="promo"><strong>Get 20% off</strong> this month when you try our services!</div>
+<div class="promo"><strong>Get 20% off</strong> this month when you try our services.</div>
 
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Prestigious Glow home">
-      <img src="logo.png" alt="Prestigious Glow Cleaning" width="900" height="309">
+      <img src="logo.png" alt="Prestigious Glow Cleaning" width="420" height="144">
     </a>
+    <span class="growth-open growth-open--compact" data-growth-open hidden title="Hours are shown in Charlotte time">
+      <span class="growth-open-dot" aria-hidden="true"></span>
+      <span class="growth-open-text"><span class="growth-open-state"></span><span class="growth-open-detail"></span></span>
+    </span>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="links" id="nav">
-      <a href="#about">Who We Are</a>
       <a href="#services">Services</a>
+      <a href="#clips">Animations</a>
       <a href="#how">How It Works</a>
+      <a href="#planner">Plan Your Clean</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="btn primary" href="#quote">Book Now</a>
+      <a class="btn primary" href="#quote">Get a Free Quote</a>
     </nav>
   </div>
 </header>
@@ -303,13 +326,13 @@
         <h1>Experience the Luxury of a Sparkling Home &amp; Office</h1>
         <p class="lead">We bring freshness and cleanliness to your doorstep.</p>
         <div class="cta">
-          <a class="btn primary" href="#quote">Book Now</a>
+          <a class="btn primary" href="#quote">Get a Free Quote</a>
           <a class="btn ghost" href="#about">Learn More</a>
         </div>
         <p class="hero-phone" data-phone-wrap hidden>Or call <a data-phone></a></p>
       </div>
       <figure class="hero-art">
-        <img src="banner.png" alt="Prestigious Glow Cleaning" width="975" height="280">
+        <img src="banner.png" alt="Prestigious Glow Cleaning" width="975" height="280" fetchpriority="high">
       </figure>
     </div>
     <svg class="hero-swoosh" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
@@ -334,13 +357,13 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Who We Are</span>
-        <h2>A cleaning team that treats your space like our own</h2>
+        <h2>Home and office cleaning in Charlotte</h2>
       </div>
       <div class="grid3">
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.500-9.500-9A5.500 5.500 0 0 1 12 6a5.500 5.500 0 0 1 9.500 6c-2.500 4.500-9.500 9-9.500 9z"/></svg></div>
           <h3>Our Story</h3>
-          <p>Prestigious Glow was founded by a group of passionate cleaners who wanted to make a difference in the home cleaning industry. We started with a small team and have grown into a reputable cleaning service provider in the North Carolina area.</p>
+          <p>Prestigious Glow was founded by a group of passionate cleaners who wanted to make a difference in the home cleaning industry. We started with a small team and have grown into a reputable cleaning service provider in the Charlotte, North Carolina area.</p>
         </article>
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
@@ -366,23 +389,23 @@
       <div class="services">
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></div>
-          <span class="tag">Home Service</span>
+          <span class="tag">Single service</span>
           <h3>Window Wash</h3>
-          <p>Streak-free glass, inside and out, with frames and sills wiped down.</p>
+          <p>Window washing for your home or office.</p>
           <a class="more" href="#quote" data-service="Window Wash">Get a quote →</a>
         </article>
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h3l2 12"/><path d="M6 21h12l-1.500-6h-9z"/><circle cx="8" cy="21" r="0.600"/></svg></div>
-          <span class="tag">Home Service</span>
+          <span class="tag">Single service</span>
           <h3>Vacuum</h3>
-          <p>Thorough vacuuming of carpets, rugs and hard floors, edges and corners included.</p>
+          <p>Vacuuming for your floors and carpets.</p>
           <a class="more" href="#quote" data-service="Vacuum">Get a quote →</a>
         </article>
         <article class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c-1.500 2 1.500 3 0 5M12 3c-1.500 2 1.500 3 0 5M16 3c-1.500 2 1.500 3 0 5"/><rect x="3" y="12" width="18" height="6" rx="2"/><path d="M6 18v3M18 18v3"/></svg></div>
-          <span class="tag">Home Service</span>
+          <span class="tag">Single service</span>
           <h3>Carpet Steam</h3>
-          <p>Deep steam cleaning that lifts dirt and odors and leaves carpets fresh.</p>
+          <p>Steam cleaning for your carpets.</p>
           <a class="more" href="#quote" data-service="Carpet Steam">Get a quote →</a>
         </article>
         <article class="card package">
@@ -409,7 +432,98 @@
     </div>
   </section>
 
-  <section id="how">
+  <!-- See It In Action (clips.css / clips.js) -->
+  <section id="clips" aria-labelledby="clips-heading">
+    <div class="wrap">
+      <div class="clips-top">
+        <div class="section-head">
+          <span class="eyebrow">See It In Action</span>
+          <h2 id="clips-heading">Watch a clean come together</h2>
+          <p data-clips-intro>Short animated looks at what each service does. These are illustrations, not footage of real jobs.</p>
+        </div>
+        <div class="clips-nav" hidden>
+          <button class="clips-nav-btn clips-prev" type="button" aria-label="Previous clips">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="clips-nav-btn clips-next" type="button" aria-label="Next clips">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="clips-nojs">The animations could not be shown here. You can still ask for a free quote using the <a href="#quote">quote form</a>.</p>
+
+      <ul class="clips-row" aria-label="Short service clips">
+
+        <li class="clips-card" data-clips-clip="window" data-clips-title="Window Wash">
+          <div class="clips-stage" role="img" aria-label="Animated illustration: a squeegee sweeps a dusty window and leaves clear glass."></div>
+          <span class="clips-badge">Animated demo</span>
+          <button class="clips-btn clips-toggle" type="button" aria-label="Pause Window Wash clip">
+            <svg class="clips-ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="clips-ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <span class="clips-bigplay" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="clips-scrim">
+            <h3 class="clips-title">Window Wash</h3>
+            <p class="clips-caption">From dusty and streaky to clear glass.</p>
+            <a class="clips-cta" href="#quote" data-service="Window Wash" aria-label="Get a quote for Window Wash">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="clips-progress" aria-hidden="true"><span class="clips-progress-fill"></span></div>
+        </li>
+
+        <li class="clips-card" data-clips-clip="vacuum" data-clips-title="Vacuum">
+          <div class="clips-stage" role="img" aria-label="Animated illustration: a vacuum crosses a rug, leaving fresh lighter stripes as the dust disappears."></div>
+          <span class="clips-badge">Animated demo</span>
+          <button class="clips-btn clips-toggle" type="button" aria-label="Pause Vacuum clip">
+            <svg class="clips-ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="clips-ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <span class="clips-bigplay" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="clips-scrim">
+            <h3 class="clips-title">Vacuum</h3>
+            <p class="clips-caption">Fresh stripes across the carpet, dust gone.</p>
+            <a class="clips-cta" href="#quote" data-service="Vacuum" aria-label="Get a quote for Vacuum">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="clips-progress" aria-hidden="true"><span class="clips-progress-fill"></span></div>
+        </li>
+
+        <li class="clips-card" data-clips-clip="steam" data-clips-title="Carpet Steam">
+          <div class="clips-stage" role="img" aria-label="Animated illustration: a steam cleaner passes over a stained carpet, steam rises and the stains fade."></div>
+          <span class="clips-badge">Animated demo</span>
+          <button class="clips-btn clips-toggle" type="button" aria-label="Pause Carpet Steam clip">
+            <svg class="clips-ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="clips-ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <span class="clips-bigplay" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="clips-scrim">
+            <h3 class="clips-title">Carpet Steam</h3>
+            <p class="clips-caption">Steam lifts the stains and leaves carpet fresh.</p>
+            <a class="clips-cta" href="#quote" data-service="Carpet Steam" aria-label="Get a quote for Carpet Steam">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="clips-progress" aria-hidden="true"><span class="clips-progress-fill"></span></div>
+        </li>
+
+        <li class="clips-card" data-clips-clip="office" data-clips-title="Office Package">
+          <div class="clips-stage" role="img" aria-label="Animated illustration: an office is cleaned in sequence. The window clears, the floor gets fresh stripes, the bin empties, then the room glows."></div>
+          <span class="clips-badge">Animated demo</span>
+          <button class="clips-btn clips-toggle" type="button" aria-label="Pause Office Package clip">
+            <svg class="clips-ico-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="clips-ico-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <span class="clips-bigplay" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="clips-scrim">
+            <h3 class="clips-title">Office Package</h3>
+            <p class="clips-caption">Windows, floors, carpets and bins in one visit.</p>
+            <a class="clips-cta" href="#quote" data-service="Office Package" aria-label="Get a quote for the Office Package">Get a quote <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="clips-progress" aria-hidden="true"><span class="clips-progress-fill"></span></div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="tint">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">How It Works</span>
@@ -418,7 +532,7 @@
       <ol class="steps">
         <li>
           <h3>Request a free quote</h3>
-          <p>Tell us about your home or office and what you need using the form below. It takes about a minute.</p>
+          <p>Tell us about your home or office and what you need using the form below.</p>
         </li>
         <li>
           <h3>We tailor the plan</h3>
@@ -432,6 +546,307 @@
     </div>
   </section>
 
+  <!-- Before / after illustration slider. Prefix: compare-. Needs compare.css and compare.js. -->
+  <section id="results" class="compare-section" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Difference</span>
+        <h2 id="compare-title">See what a good clean changes</h2>
+        <p>A simple drawing of the difference a clean makes, at home and at the office.</p>
+      </div>
+
+      <div class="compare-layout">
+        <div class="compare-main">
+          <div class="compare-tabs" role="tablist" aria-label="Choose a scene">
+            <button type="button" class="compare-tab" role="tab" id="compare-tab-home" aria-controls="compare-panel-home" aria-selected="true" data-compare-tab="home">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+              Home
+            </button>
+            <button type="button" class="compare-tab" role="tab" id="compare-tab-office" aria-controls="compare-panel-office" aria-selected="false" tabindex="-1" data-compare-tab="office">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/></svg>
+              Office
+            </button>
+          </div>
+
+          <figure class="compare-figure">
+            <div class="compare-stage" data-compare-stage style="--compare-pos:50">
+              <div class="compare-clip">
+                <div class="compare-scene" id="compare-panel-home" role="tabpanel" aria-labelledby="compare-tab-home" data-compare-scene="home">
+                  <svg class="compare-layer compare-before" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a living room before cleaning: smudged window, stained rug, clutter, a drooping plant and a cobweb." focusable="false"><defs><linearGradient id="compare-home-b-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b1a9"/><stop offset="1" stop-color="#bdc4b9"/></linearGradient><clipPath id="compare-home-b-glass"><rect x="78" y="66" width="224" height="204"/></clipPath></defs><rect width="800" height="384" fill="#c5cabd"/><path d="M0 0H800V70Q400 24 0 84Z" fill="#3c4034" opacity=".07"/><path d="M0 384V300Q60 340 0 384ZM800 384V280Q730 340 800 384Z" fill="#3c4034" opacity=".06"/><rect y="384" width="800" height="156" fill="#a8a28c"/><path d="M0 418H800M0 458H800M0 502H800M120 384V418M340 384V418M610 384V418M40 418V458M250 418V458M520 418V458M730 418V458M160 458V502M420 458V502M660 458V502M70 502V540M300 502V540M560 502V540" stroke="#948e79" stroke-width="1.5" fill="none" opacity=".8"/><rect y="372" width="800" height="13" fill="#b0b5a7"/><rect y="384" width="800" height="2" fill="#948e79" opacity=".7"/><rect x="64" y="52" width="252" height="232" rx="8" fill="#b6baac" stroke="#989c8e" stroke-width="2"/><g clip-path="url(#compare-home-b-glass)"><rect x="78" y="66" width="224" height="204" fill="url(#compare-home-b-sky)"/><path d="M96 118q10 -14 26 -8q12 -12 28 -2q14 0 14 12z" fill="#c3c9bf"/><path d="M78 236Q130 190 190 222Q250 180 302 214V270H78Z" fill="#9da793"/><path d="M78 252Q150 214 210 244Q260 222 302 240V270H78Z" fill="#8f9a88"/><rect x="78" y="66" width="224" height="204" fill="#7f8a7c" opacity=".42"/><g fill="#5f6858" opacity=".38"><ellipse cx="120" cy="110" rx="26" ry="14" transform="rotate(-24 120 110)"/><ellipse cx="250" cy="96" rx="30" ry="12" transform="rotate(18 250 96)"/><ellipse cx="236" cy="216" rx="34" ry="16" transform="rotate(-12 236 216)"/><ellipse cx="128" cy="222" rx="22" ry="12" transform="rotate(30 128 222)"/><circle cx="150" cy="150" r="5"/><circle cx="160" cy="142" r="4"/><circle cx="169" cy="140" r="4"/><circle cx="177" cy="145" r="4"/><ellipse cx="163" cy="160" rx="13" ry="10"/></g><path d="M92 84q40 30 20 70M212 180q30 20 70 6M214 78q-10 30 14 50M96 188q30 -10 60 8" stroke="#e3e6da" stroke-width="5" stroke-linecap="round" fill="none" opacity=".3"/><path d="M130 66v36q0 6 -3 0M270 66v52q0 7 -3 0" stroke="#6b7464" stroke-width="3" fill="none" opacity=".4"/></g><rect x="186" y="66" width="8" height="204" fill="#b6baac"/><rect x="78" y="164" width="224" height="8" fill="#b6baac"/><rect x="78" y="66" width="224" height="204" fill="none" stroke="#989c8e" stroke-width="1.5"/><rect x="52" y="280" width="276" height="14" rx="4" fill="#a9ad9f" stroke="#989c8e" stroke-width="1.5"/><path d="M60 281h260" stroke="#8b8e7f" stroke-width="3" stroke-dasharray="14 9 4 7" opacity=".7"/><g transform="translate(560 122) rotate(-8)"><path d="M0 -62L-30 -40M0 -62L30 -40" stroke="#989c8e" stroke-width="1.5"/><rect x="-56" y="-40" width="112" height="78" rx="4" fill="#8a8672"/><rect x="-47" y="-31" width="94" height="60" fill="#b3b8a9"/><path d="M-6 24Q-10.4 0.2 -30 -14Q-25.6 9.8 -6 24Z" fill="#8f9a88"/><path d="M0 24Q11 1.8 4 -22Q-7 0.2 0 24Z" fill="#8f9a88"/><path d="M6 24Q26 13.7 32 -8Q12 2.3 6 24Z" fill="#8f9a88"/></g><rect x="762.500" y="200" width="5" height="186" fill="#7d8072"/><ellipse cx="765" cy="387" rx="24" ry="5" fill="#7d8072"/><path transform="rotate(13 765 200)" d="M741 204L789 204L780 158L750 158Z" fill="#b8b59f" stroke="#9d9a86" stroke-width="1.5"/><ellipse cx="150" cy="506" rx="52" ry="7" fill="#000" opacity=".1"/><path d="M150 436Q109.5 432.3 74 452Q114.5 455.7 150 436Z" fill="#7f8769"/><path d="M150 436L74 452" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q124.5 409.3 88 404Q113.5 430.7 150 436Z" fill="#8c8763"/><path d="M150 436L88 404" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q156.9 402.1 140 372Q133.1 405.9 150 436Z" fill="#7f8769"/><path d="M150 436L140 372" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q185.9 436.3 214 414Q178.1 413.7 150 436Z" fill="#8c8763"/><path d="M150 436L214 414" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q185.7 458.5 228 458Q192.3 435.5 150 436Z" fill="#7f8769"/><path d="M150 436L228 458" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M232 512Q244.9 523.7 262 520Q249.1 508.3 232 512Z" fill="#8c8763"/><path d="M112 442L188 442L178 506L122 506Z" fill="#928c79"/><rect x="106" y="432" width="88" height="14" rx="5" fill="#7e7969"/><path d="M122 470q30 -8 58 4" stroke="#6f6b5c" stroke-width="3" fill="none" opacity=".5"/><ellipse cx="550" cy="393" rx="196" ry="8" fill="#000" opacity=".13"/><rect x="392" y="376" width="10" height="17" rx="2" fill="#746c57"/><rect x="698" y="376" width="10" height="17" rx="2" fill="#746c57"/><rect x="388" y="226" width="324" height="130" rx="28" fill="#7c8a7b"/><path d="M550 240V320" stroke="#667264" stroke-width="2" opacity=".45"/><rect x="400" y="316" width="300" height="64" rx="14" fill="#8b988a"/><path d="M550 320V378" stroke="#667264" stroke-width="2" opacity=".45"/><rect x="430" y="286" width="62" height="56" rx="12" fill="#9aa493" transform="rotate(38 461 314)"/><path d="M540 300q40 -22 90 -6q40 4 62 30q-6 30 -30 58q-10 26 -30 20q-6 -30 -40 -44q-40 -6 -66 -24q-10 -20 14 -34z" fill="#9ea392"/><path d="M560 312q40 -6 80 12M610 350q24 10 34 40" stroke="#858a79" stroke-width="2" fill="none"/><path transform="translate(500 348) scale(0.7)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#5d6657" opacity="0.45"/><rect x="360" y="268" width="54" height="114" rx="20" fill="#6a7768"/><rect x="686" y="268" width="54" height="114" rx="20" fill="#6a7768"/><ellipse cx="440" cy="462" rx="310" ry="58" fill="#8f8e79"/><ellipse cx="440" cy="462" rx="292" ry="50" fill="#aaa993"/><path transform="translate(250 462) scale(1.5)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#74684f" opacity="0.5"/><path transform="translate(610 480) scale(1.2)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#74684f" opacity="0.45"/><path transform="translate(450 500) scale(0.8)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#5f5a47" opacity="0.45"/><path transform="translate(560 436) scale(0.7)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#74684f" opacity="0.4"/><g fill="#6e6955" opacity=".7"><circle cx="300" cy="494" r="2"/><circle cx="312" cy="488" r="1.6"/><circle cx="322" cy="497" r="2.2"/><circle cx="520" cy="500" r="2"/><circle cx="534" cy="492" r="1.6"/><circle cx="190" cy="450" r="2"/><circle cx="660" cy="452" r="2"/><circle cx="672" cy="460" r="1.6"/></g><path d="M148 470q10 8 4 20" stroke="#8f8e79" stroke-width="4" fill="none"/><ellipse cx="440" cy="492" rx="124" ry="9" fill="#000" opacity=".12"/><rect x="346" y="438" width="10" height="52" rx="2" fill="#746c57"/><rect x="524" y="438" width="10" height="52" rx="2" fill="#746c57"/><rect x="330" y="424" width="220" height="16" rx="8" fill="#8d846c"/><rect x="346" y="408" width="30" height="16" rx="4" fill="#b9b7a5"/><ellipse cx="346" cy="416" rx="4" ry="8" fill="#9c9a88"/><path d="M356 408q6 -10 14 0" stroke="#b9b7a5" stroke-width="4" fill="none"/><path d="M374 424q36 -8 66 0q4 3 0 5h-66z" fill="#66573f" opacity=".85"/><path d="M430 428q3 20 0 34q-3 6 -5 0q2 -16 -1 -34z" fill="#66573f" opacity=".8"/><circle cx="470" cy="414" r="10" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M465 412l5 4l4 -5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="490" cy="417" r="7" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M486.5 415.6l3.5 2.8l2.8 -3.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><rect x="496" y="414" width="50" height="7" rx="1" fill="#b3ae95" transform="rotate(-5 520 417)"/><rect x="500" y="406" width="44" height="7" rx="1" fill="#a39e86" transform="rotate(6 522 409)"/><rect x="676" y="424" width="58" height="50" rx="12" fill="#a39a7c" transform="rotate(24 705 449)"/><path d="M214 508q14 -12 30 -6q8 -10 18 -2q4 10 -8 12h-34q-10 2 -6 -4z" fill="#b5b29d"/><path d="M246 502l4 10M254 500l3 10" stroke="#8e8b78" stroke-width="2"/><circle cx="628" cy="514" r="11" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M622.5 511.8l5.5 4.4l4.4 -5.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="652" cy="522" r="7" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M648.5 520.6l3.5 2.8l2.8 -3.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="92" cy="524" r="8" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M88 522.4l4 3.2l3.2 -4" fill="none" stroke="#a9ab9c" stroke-width="1"/><ellipse cx="330" cy="398" rx="12" ry="6" fill="#8b8e7f" opacity=".75"/><ellipse cx="330" cy="398" rx="15" ry="8" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><ellipse cx="720" cy="510" rx="14" ry="7" fill="#8b8e7f" opacity=".75"/><ellipse cx="720" cy="510" rx="17" ry="9" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><ellipse cx="40" cy="500" rx="12" ry="6" fill="#8b8e7f" opacity=".75"/><ellipse cx="40" cy="500" rx="15" ry="8" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><ellipse cx="500" cy="528" rx="10" ry="5" fill="#8b8e7f" opacity=".75"/><ellipse cx="500" cy="528" rx="13" ry="7" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><path d="M800 0L694 0M800 0L701.7 39.7M800 0L725 75M800 0L760.3 98.3M800 0L800 106M766 0Q772.6 5.3 768.5 12.7M768.5 12.7Q776.8 15.4 776 24M776 24Q784.6 23.2 787.3 31.5M787.3 31.5Q794.7 27.4 800 34M738 0Q750.1 9.7 742.5 23.2M742.5 23.2Q757.6 28.1 756.2 43.8M756.2 43.8Q771.9 42.4 776.8 57.5M776.8 57.5Q790.3 49.9 800 62M708 0Q725.9 14.4 714.7 34.5M714.7 34.5Q737.1 41.6 734.9 65.1M734.9 65.1Q758.4 62.9 765.5 85.3M765.5 85.3Q785.6 74.1 800 92" fill="none" stroke="#f2f4ec" stroke-width="1.3" opacity=".85"/><path d="M742 48v40" stroke="#f2f4ec" stroke-width="1"/><circle cx="742" cy="92" r="4" fill="#4d5246"/><path d="M736 88l-5 -3M736 93l-6 2M748 88l5 -3M748 93l6 2" stroke="#4d5246" stroke-width="1"/><g fill="#f0f0e4" opacity=".55"><circle cx="360" cy="120" r="2"/><circle cx="420" cy="180" r="1.5"/><circle cx="470" cy="90" r="2"/><circle cx="640" cy="200" r="2"/><circle cx="700" cy="120" r="1.5"/><circle cx="340" cy="250" r="1.5"/><circle cx="60" cy="330" r="2"/><circle cx="250" cy="340" r="1.5"/><circle cx="520" cy="210" r="2"/><circle cx="30" cy="150" r="1.5"/><circle cx="680" cy="330" r="2"/><circle cx="450" cy="30" r="1.5"/></g><rect width="800" height="540" fill="#5b6050" opacity=".07"/></svg>
+                  <svg class="compare-layer compare-after" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the same living room after cleaning: clear window with sunlight, striped clean rug, tidy table and a healthy plant." focusable="false"><defs><linearGradient id="compare-home-a-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e0f4"/><stop offset="1" stop-color="#effaff"/></linearGradient><clipPath id="compare-home-a-glass"><rect x="78" y="66" width="224" height="204"/></clipPath><linearGradient id="compare-home-a-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="compare-home-a-glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><clipPath id="compare-home-a-rug"><ellipse cx="440" cy="462" rx="292" ry="50"/></clipPath></defs><rect width="800" height="384" fill="#eaf5ed"/><ellipse cx="200" cy="170" rx="340" ry="240" fill="url(#compare-home-a-glow)"/><rect y="384" width="800" height="156" fill="#ecd9b3"/><path d="M0 418H800M0 458H800M0 502H800M120 384V418M340 384V418M610 384V418M40 418V458M250 418V458M520 418V458M730 418V458M160 458V502M420 458V502M660 458V502M70 502V540M300 502V540M560 502V540" stroke="#d9c193" stroke-width="1.5" fill="none" opacity=".8"/><rect y="372" width="800" height="13" fill="#ffffff"/><rect y="384" width="800" height="2" fill="#d9c193" opacity=".7"/><rect x="64" y="52" width="252" height="232" rx="8" fill="#ffffff" stroke="#c5dccb" stroke-width="2"/><g clip-path="url(#compare-home-a-glass)"><rect x="78" y="66" width="224" height="204" fill="url(#compare-home-a-sky)"/><circle cx="248" cy="112" r="34" fill="#fff3c4" opacity=".7"/><circle cx="248" cy="112" r="20" fill="#f2cf6b"/><path d="M96 118q10 -14 26 -8q12 -12 28 -2q14 0 14 12z" fill="#ffffff"/><path d="M78 236Q130 190 190 222Q250 180 302 214V270H78Z" fill="#a9dab3"/><path d="M78 252Q150 214 210 244Q260 222 302 240V270H78Z" fill="#7fc08f"/><path d="M112 250v-18M112 232l-9 12h18zM160 258v-14M160 244l-7 10h14z" stroke="#1a7a3c" stroke-width="2" fill="#1a7a3c"/><path d="M96 150L150 84M110 160L176 80" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M216 250L262 194" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g><rect x="186" y="66" width="8" height="204" fill="#ffffff"/><rect x="78" y="164" width="224" height="8" fill="#ffffff"/><rect x="78" y="66" width="224" height="204" fill="none" stroke="#c5dccb" stroke-width="1.5"/><rect x="52" y="280" width="276" height="14" rx="4" fill="#ffffff" stroke="#c5dccb" stroke-width="1.5"/><g class="compare-beam"><path d="M86 270L182 270L372 540L196 540Z" fill="url(#compare-home-a-beam)"/><path d="M198 270L296 270L580 540L412 540Z" fill="url(#compare-home-a-beam)"/></g><g transform="translate(560 122) rotate(0)"><path d="M0 -62L-30 -40M0 -62L30 -40" stroke="#c5dccb" stroke-width="1.5"/><rect x="-56" y="-40" width="112" height="78" rx="4" fill="#c9a14a"/><rect x="-47" y="-31" width="94" height="60" fill="#ffffff"/><path d="M-6 24Q-10.4 0.2 -30 -14Q-25.6 9.8 -6 24Z" fill="#1a7a3c"/><path d="M0 24Q11 1.8 4 -22Q-7 0.2 0 24Z" fill="#1a7a3c"/><path d="M6 24Q26 13.7 32 -8Q12 2.3 6 24Z" fill="#1a7a3c"/></g><circle cx="765" cy="186" r="60" fill="url(#compare-home-a-glow)"/><circle cx="765" cy="186" r="40" fill="#fff3c4" opacity=".45"/><rect x="762.500" y="200" width="5" height="186" fill="#0b3d1e"/><ellipse cx="765" cy="387" rx="24" ry="5" fill="#0b3d1e"/><path transform="rotate(0 765 200)" d="M741 204L789 204L780 158L750 158Z" fill="#fff4d6" stroke="#e9d49a" stroke-width="1.5"/><ellipse cx="150" cy="506" rx="52" ry="7" fill="#000" opacity=".1"/><path d="M150 436Q133.7 382 92 344Q108.3 398 150 436Z" fill="#1a7a3c"/><path d="M150 436L92 344" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q148.6 364.6 118 300Q119.4 371.4 150 436Z" fill="#2f9d52"/><path d="M150 436L118 300" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q165 358 150 280Q135 358 150 436Z" fill="#1a7a3c"/><path d="M150 436L150 280" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q181.5 372.7 184 302Q152.5 365.3 150 436Z" fill="#2f9d52"/><path d="M150 436L184 302" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q192.4 400.5 210 348Q167.6 383.5 150 436Z" fill="#1a7a3c"/><path d="M150 436L210 348" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q157.9 381 136 330Q128.1 385 150 436Z" fill="#2f9d52"/><path d="M150 436L136 330" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M150 436Q172.8 383.2 166 326Q143.2 378.8 150 436Z" fill="#1a7a3c"/><path d="M150 436L166 326" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M112 442L188 442L178 506L122 506Z" fill="#d3ab5c"/><rect x="106" y="432" width="88" height="14" rx="5" fill="#b98f3f"/><ellipse cx="550" cy="393" rx="196" ry="8" fill="#000" opacity=".13"/><rect x="392" y="376" width="10" height="17" rx="2" fill="#93673a"/><rect x="698" y="376" width="10" height="17" rx="2" fill="#93673a"/><rect x="388" y="226" width="324" height="130" rx="28" fill="#1a7a3c"/><path d="M550 240V320" stroke="#0b3d1e" stroke-width="2" opacity=".45"/><rect x="400" y="316" width="300" height="64" rx="14" fill="#259148"/><path d="M550 320V378" stroke="#0b3d1e" stroke-width="2" opacity=".45"/><rect x="424" y="262" width="62" height="56" rx="12" fill="#bfe0c8" transform="rotate(-8 455 290)"/><rect x="614" y="262" width="62" height="56" rx="12" fill="#c9a14a" transform="rotate(8 645 290)"/><rect x="360" y="268" width="54" height="114" rx="20" fill="#12602d"/><rect x="686" y="268" width="54" height="114" rx="20" fill="#12602d"/><rect x="692" y="260" width="42" height="16" rx="5" fill="#bfe0c8"/><rect x="692" y="252" width="42" height="10" rx="4" fill="#eef7f0"/><ellipse cx="440" cy="462" rx="310" ry="58" fill="#bfe0c8"/><ellipse cx="440" cy="462" rx="292" ry="50" fill="#fbfdf9"/><g clip-path="url(#compare-home-a-rug)" fill="#deeee2"><path d="M130 404h31l-40 118h-31z"/><path d="M192 404h31l-40 118h-31z"/><path d="M254 404h31l-40 118h-31z"/><path d="M316 404h31l-40 118h-31z"/><path d="M378 404h31l-40 118h-31z"/><path d="M440 404h31l-40 118h-31z"/><path d="M502 404h31l-40 118h-31z"/><path d="M564 404h31l-40 118h-31z"/><path d="M626 404h31l-40 118h-31z"/><path d="M688 404h31l-40 118h-31z"/><path d="M750 404h31l-40 118h-31z"/></g><ellipse cx="440" cy="462" rx="276" ry="43" fill="none" stroke="#c9a14a" stroke-width="1.5" opacity=".7"/><ellipse cx="440" cy="492" rx="124" ry="9" fill="#000" opacity=".12"/><rect x="346" y="438" width="10" height="52" rx="2" fill="#93673a"/><rect x="524" y="438" width="10" height="52" rx="2" fill="#93673a"/><rect x="330" y="424" width="220" height="16" rx="8" fill="#bd8a55"/><rect x="350" y="414" width="72" height="10" rx="2" fill="#1a7a3c"/><rect x="355" y="405" width="62" height="9" rx="2" fill="#c9a14a"/><rect x="359" y="397" width="54" height="8" rx="2" fill="#bfe0c8"/><path d="M486 402L478 378M488 402L489 370M490 402L500 380" stroke="#1a7a3c" stroke-width="2" fill="none"/><circle cx="478" cy="376" r="5" fill="#c9a14a"/><circle cx="489" cy="368" r="5" fill="#e6c56e"/><circle cx="501" cy="378" r="5" fill="#c9a14a"/><path d="M476 424q-6 -12 2 -22h20q8 10 2 22z" fill="#ffffff" stroke="#bfe0c8" stroke-width="2"/><path d="M338 427h204" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".45"/><path d="M196 540L372 540L340 494L216 494Z" fill="#ffffff" opacity=".18"/><g transform="translate(118 92)"><path class="compare-spark compare-spark-1" d="M0 -13Q2.1 -2.1 13 0Q2.1 2.1 0 13Q-2.1 2.1 -13 0Q-2.1 -2.1 0 -13Z"/></g><g transform="translate(566 76)"><path class="compare-spark compare-spark-2" d="M0 -9Q1.4 -1.4 9 0Q1.4 1.4 0 9Q-1.4 1.4 -9 0Q-1.4 -1.4 0 -9Z"/></g><g transform="translate(716 244)"><path class="compare-spark compare-spark-3" d="M0 -11Q1.8 -1.8 11 0Q1.8 1.8 0 11Q-1.8 1.8 -11 0Q-1.8 -1.8 0 -11Z"/></g><g transform="translate(250 470)"><path class="compare-spark compare-spark-4" d="M0 -12Q1.9 -1.9 12 0Q1.9 1.9 0 12Q-1.9 1.9 -12 0Q-1.9 -1.9 0 -12Z"/></g><g transform="translate(536 414)"><path class="compare-spark compare-spark-1" d="M0 -9Q1.4 -1.4 9 0Q1.4 1.4 0 9Q-1.4 1.4 -9 0Q-1.4 -1.4 0 -9Z"/></g><g transform="translate(650 506)"><path class="compare-spark compare-spark-2" d="M0 -10Q1.6 -1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6 -10 0Q-1.6 -1.6 0 -10Z"/></g><g transform="translate(40 430)"><path class="compare-spark compare-spark-3" d="M0 -8Q1.3 -1.3 8 0Q1.3 1.3 0 8Q-1.3 1.3 -8 0Q-1.3 -1.3 0 -8Z"/></g><g transform="translate(440 250)"><path class="compare-spark compare-spark-4" d="M0 -8Q1.3 -1.3 8 0Q1.3 1.3 0 8Q-1.3 1.3 -8 0Q-1.3 -1.3 0 -8Z"/></g></svg>
+                </div>
+                <div class="compare-scene" id="compare-panel-office" role="tabpanel" aria-labelledby="compare-tab-office" data-compare-scene="office" hidden>
+                  <svg class="compare-layer compare-before" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of an office before cleaning: grimy window with bent blinds, cluttered desk, dusty monitor, stained carpet tiles and an overflowing bin." focusable="false"><defs><linearGradient id="compare-office-b-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b1a9"/><stop offset="1" stop-color="#bbc2b7"/></linearGradient><clipPath id="compare-office-b-glass"><rect x="442" y="62" width="286" height="196"/></clipPath></defs><rect width="800" height="384" fill="#c4c9bd"/><path d="M0 0H800V70Q400 24 0 84Z" fill="#3c4034" opacity=".07"/><rect y="384" width="800" height="156" fill="#8f9788"/><path d="M-120.8 384L-46.4 384L-99.8 412L-183.1 412ZM28 384L102.4 384L66.8 412L-16.5 412ZM176.8 384L251.2 384L233.4 412L150.1 412ZM325.6 384L400 384L400 412L316.7 412ZM474.4 384L548.8 384L566.6 412L483.3 412ZM623.2 384L697.6 384L733.2 412L649.9 412ZM772 384L846.4 384L899.8 412L816.5 412ZM-99.8 412L-16.5 412L-70.6 446L-164.7 446ZM66.8 412L150.1 412L117.7 446L23.5 446ZM233.4 412L316.7 412L305.9 446L211.8 446ZM400 412L483.3 412L494.1 446L400 446ZM566.6 412L649.9 412L682.3 446L588.2 446ZM733.2 412L816.5 412L870.6 446L776.5 446ZM899.8 412L983.1 412L1058.8 446L964.7 446ZM-258.8 446L-164.7 446L-244.8 488L-352.3 488ZM-70.6 446L23.5 446L-29.9 488L-137.3 488ZM117.7 446L211.8 446L185.1 488L77.6 488ZM305.9 446L400 446L400 488L292.5 488ZM494.1 446L588.2 446L614.9 488L507.5 488ZM682.3 446L776.5 446L829.9 488L722.4 488ZM870.6 446L964.7 446L1044.8 488L937.3 488ZM-244.8 488L-137.3 488L-220 540L-344 540ZM-29.9 488L77.6 488L28 540L-96 540ZM185.1 488L292.5 488L276 540L152 540ZM400 488L507.5 488L524 540L400 540ZM614.9 488L722.4 488L772 540L648 540ZM829.9 488L937.3 488L1020 540L896 540ZM1044.8 488L1152.3 488L1268 540L1144 540Z" fill="#879080"/><path d="M-120.8 384L-468 540M-46.4 384L-344 540M28 384L-220 540M102.4 384L-96 540M176.8 384L28 540M251.2 384L152 540M325.6 384L276 540M400 384L400 540M474.4 384L524 540M548.8 384L648 540M623.2 384L772 540M697.6 384L896 540M772 384L1020 540M846.4 384L1144 540M920.8 384L1268 540M0 412H800M0 446H800M0 488H800" stroke="#79816f" stroke-width="1.2" fill="none" opacity=".8"/><rect y="372" width="800" height="13" fill="#b0b5a7"/><rect y="384" width="800" height="2" fill="#79816f" opacity=".7"/><rect x="150" y="62" width="200" height="118" rx="6" fill="#d0d3c7" stroke="#9a9e90" stroke-width="5"/><rect x="210" y="181" width="80" height="6" rx="2" fill="#9a9e90"/><g fill="#9a9f90" opacity=".5"><ellipse cx="220" cy="110" rx="46" ry="22" transform="rotate(-14 220 110)"/><ellipse cx="296" cy="140" rx="36" ry="18" transform="rotate(20 296 140)"/></g><path d="M170 90q14 -12 26 0t26 0t26 0M176 150q20 10 44 -4q18 -10 40 6M280 86l40 30M320 86l-40 30" stroke="#7e8475" stroke-width="2.5" fill="none" opacity=".7"/><rect x="430" y="50" width="310" height="220" rx="8" fill="#b2b6a8" stroke="#989c8e" stroke-width="2"/><g clip-path="url(#compare-office-b-glass)"><rect x="442" y="62" width="286" height="196" fill="url(#compare-office-b-sky)"/><path d="M462 112q10 -14 26 -8q12 -12 28 -2q14 0 14 12z" fill="#c3c9bf"/><rect x="452" y="168" width="42" height="90" fill="#99a297"/><path d="M459 178h6v8h-6zM471 178h6v8h-6zM483 178h6v8h-6zM459 194h6v8h-6zM471 194h6v8h-6zM483 194h6v8h-6zM459 210h6v8h-6zM471 210h6v8h-6zM483 210h6v8h-6zM459 226h6v8h-6zM471 226h6v8h-6zM483 226h6v8h-6zM459 242h6v8h-6zM471 242h6v8h-6zM483 242h6v8h-6z" fill="#a5ada2" opacity="0.35"/><rect x="498" y="132" width="50" height="126" fill="#8b948a"/><path d="M505 142h6v8h-6zM517 142h6v8h-6zM529 142h6v8h-6zM505 158h6v8h-6zM517 158h6v8h-6zM529 158h6v8h-6zM505 174h6v8h-6zM517 174h6v8h-6zM529 174h6v8h-6zM505 190h6v8h-6zM517 190h6v8h-6zM529 190h6v8h-6zM505 206h6v8h-6zM517 206h6v8h-6zM529 206h6v8h-6zM505 222h6v8h-6zM517 222h6v8h-6zM529 222h6v8h-6zM505 238h6v8h-6zM517 238h6v8h-6zM529 238h6v8h-6z" fill="#a5ada2" opacity="0.35"/><rect x="552" y="178" width="44" height="80" fill="#99a297"/><path d="M559 188h6v8h-6zM571 188h6v8h-6zM583 188h6v8h-6zM559 204h6v8h-6zM571 204h6v8h-6zM583 204h6v8h-6zM559 220h6v8h-6zM571 220h6v8h-6zM583 220h6v8h-6zM559 236h6v8h-6zM571 236h6v8h-6zM583 236h6v8h-6z" fill="#a5ada2" opacity="0.35"/><rect x="600" y="120" width="46" height="138" fill="#8b948a"/><path d="M607 130h6v8h-6zM619 130h6v8h-6zM631 130h6v8h-6zM607 146h6v8h-6zM619 146h6v8h-6zM631 146h6v8h-6zM607 162h6v8h-6zM619 162h6v8h-6zM631 162h6v8h-6zM607 178h6v8h-6zM619 178h6v8h-6zM631 178h6v8h-6zM607 194h6v8h-6zM619 194h6v8h-6zM631 194h6v8h-6zM607 210h6v8h-6zM619 210h6v8h-6zM631 210h6v8h-6zM607 226h6v8h-6zM619 226h6v8h-6zM631 226h6v8h-6zM607 242h6v8h-6zM619 242h6v8h-6zM631 242h6v8h-6z" fill="#a5ada2" opacity="0.35"/><rect x="650" y="160" width="40" height="98" fill="#99a297"/><path d="M657 170h6v8h-6zM669 170h6v8h-6zM681 170h6v8h-6zM657 186h6v8h-6zM669 186h6v8h-6zM681 186h6v8h-6zM657 202h6v8h-6zM669 202h6v8h-6zM681 202h6v8h-6zM657 218h6v8h-6zM669 218h6v8h-6zM681 218h6v8h-6zM657 234h6v8h-6zM669 234h6v8h-6zM681 234h6v8h-6z" fill="#a5ada2" opacity="0.35"/><rect x="692" y="190" width="40" height="68" fill="#8b948a"/><path d="M699 200h6v8h-6zM711 200h6v8h-6zM723 200h6v8h-6zM699 216h6v8h-6zM711 216h6v8h-6zM723 216h6v8h-6zM699 232h6v8h-6zM711 232h6v8h-6zM723 232h6v8h-6zM699 248h6v8h-6zM711 248h6v8h-6zM723 248h6v8h-6z" fill="#a5ada2" opacity="0.35"/><rect x="442" y="62" width="286" height="196" fill="#7f8a7c" opacity=".4"/><g fill="#5f6858" opacity=".36"><ellipse cx="490" cy="216" rx="30" ry="14" transform="rotate(-18 490 216)"/><ellipse cx="660" cy="226" rx="34" ry="14" transform="rotate(14 660 226)"/><ellipse cx="584" cy="204" rx="22" ry="12" transform="rotate(30 584 204)"/></g><path d="M456 190q30 30 70 10M610 240q40 -30 90 -6" stroke="#e3e6da" stroke-width="5" stroke-linecap="round" fill="none" opacity=".3"/></g><rect x="534" y="62" width="6" height="196" fill="#b2b6a8"/><rect x="630" y="62" width="6" height="196" fill="#b2b6a8"/><g clip-path="url(#compare-office-b-glass)"><path d="M442 68L728 68M442 81L728 84.2M442 94L728 100.4M442 107L728 116.6M442 120L728 132.8M442 133L728 149M442 146L728 165.2M442 159L728 181.4M442 172L728 197.6" stroke="#c6c9bb" stroke-width="7" fill="none"/><path d="M442 186L640 232" stroke="#b9bcae" stroke-width="7"/><path d="M470 62V182M700 62V200" stroke="#9a9e90" stroke-width="1.5"/></g><rect x="442" y="62" width="286" height="196" fill="none" stroke="#989c8e" stroke-width="1.5"/><rect x="418" y="266" width="334" height="13" rx="4" fill="#b2b6a8" stroke="#989c8e" stroke-width="1.5"/><path d="M426 267h318" stroke="#8b8e7f" stroke-width="3" stroke-dasharray="14 9 4 7" opacity=".7"/><ellipse cx="68" cy="508" rx="44" ry="6" fill="#000" opacity=".1"/><path d="M68 456Q35.1 452.2 6 468Q38.9 471.8 68 456Z" fill="#7f8769"/><path d="M68 456L6 468" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q47.2 431.5 16 424Q36.8 448.5 68 456Z" fill="#8c8763"/><path d="M68 456L16 424" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q75 425 62 396Q55 427 68 456Z" fill="#7f8769"/><path d="M68 456L62 396" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q97.6 451.9 118 430Q88.4 434.1 68 456Z" fill="#8c8763"/><path d="M68 456L118 430" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q96.8 472.8 130 470Q101.2 453.2 68 456Z" fill="#7f8769"/><path d="M68 456L130 470" stroke="#5f664e" stroke-width="1.5" opacity=".5"/><path d="M120 516Q131.4 525.8 146 522Q134.6 512.2 120 516Z" fill="#8c8763"/><path d="M36 462L100 462L92 508L44 508Z" fill="#928c79"/><rect x="30" y="452" width="76" height="13" rx="5" fill="#7e7969"/><ellipse cx="320" cy="482" rx="210" ry="8" fill="#000" opacity=".12"/><rect x="252" y="338" width="246" height="58" fill="#7a735f" opacity=".55"/><rect x="140" y="338" width="112" height="142" rx="3" fill="#7a735f"/><path d="M140 384h112M140 432h112" stroke="#69624f" stroke-width="2"/><g fill="#a39e86"><rect x="184" y="356" width="24" height="5" rx="2"/><rect x="184" y="404" width="24" height="5" rx="2"/><rect x="184" y="452" width="24" height="5" rx="2"/></g><rect x="492" y="338" width="14" height="142" rx="2" fill="#7a735f"/><rect x="124" y="322" width="400" height="17" rx="5" fill="#938b75"/><rect x="322" y="300" width="16" height="16" fill="#4b5149"/><rect x="296" y="314" width="68" height="8" rx="4" fill="#4b5149"/><rect x="240" y="190" width="180" height="112" rx="9" fill="#4b5149"/><rect x="249" y="199" width="162" height="92" rx="3" fill="#7f8a80"/><g fill="#5f6858" opacity=".4"><ellipse cx="300" cy="236" rx="26" ry="12" transform="rotate(-20 300 236)"/><ellipse cx="368" cy="262" rx="24" ry="11" transform="rotate(16 368 262)"/><circle cx="344" cy="224" r="5"/><circle cx="354" cy="218" r="4"/><circle cx="364" cy="220" r="4"/></g><path d="M260 280q40 -30 80 -10" stroke="#aab2a6" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/><rect x="232" y="196" width="24" height="24" fill="#b5aa78" transform="rotate(-10 244 208)"/><rect x="404" y="214" width="24" height="24" fill="#a9a57e" transform="rotate(8 416 226)"/><rect x="398" y="262" width="24" height="24" fill="#b5aa78" transform="rotate(-14 410 274)"/><rect x="262" y="290" width="24" height="24" fill="#a9a57e" transform="rotate(12 274 302)"/><rect x="142" y="312" width="84" height="6" fill="#bdbba8" transform="rotate(-4 184 315)"/><rect x="150" y="304" width="80" height="6" fill="#aeac98" transform="rotate(5 190 307)"/><rect x="140" y="296" width="76" height="6" fill="#c4c2af" transform="rotate(-8 178 299)"/><path d="M128 322q-12 30 4 58l14 -4q-10 -26 -2 -54z" fill="#bdbba8"/><rect x="388" y="300" width="20" height="22" rx="4" fill="#b9b7a5"/><rect x="418" y="296" width="18" height="26" rx="3" fill="#a9a793"/><rect x="452" y="306" width="30" height="16" rx="4" fill="#b9b7a5"/><ellipse cx="482" cy="314" rx="4" ry="8" fill="#9c9a88"/><path d="M482 322q20 -6 38 0v5h-38z" fill="#66573f" opacity=".85"/><path d="M514 326q3 24 0 44q-3 6 -5 0q2 -22 -1 -44z" fill="#66573f" opacity=".8"/><g fill="#6e6955" opacity=".7"><circle cx="250" cy="320" r="2"/><circle cx="262" cy="319" r="1.6"/><circle cx="376" cy="320" r="2"/><circle cx="440" cy="320" r="1.6"/></g><ellipse cx="604" cy="506" rx="56" ry="6" fill="#000" opacity=".12"/><path d="M604 474L564 500M604 474L644 500M604 474V502" stroke="#84887a" stroke-width="6" stroke-linecap="round"/><circle cx="562" cy="503" r="6" fill="#5c665b"/><circle cx="646" cy="503" r="6" fill="#5c665b"/><circle cx="604" cy="506" r="6" fill="#5c665b"/><rect x="600" y="430" width="8" height="46" fill="#84887a"/><rect x="600" y="398" width="8" height="24" fill="#84887a"/><rect x="558" y="416" width="92" height="18" rx="9" fill="#6f7a6e"/><rect x="568" y="326" width="72" height="80" rx="16" fill="#6f7a6e"/><path d="M560 330q44 -22 88 0q8 40 2 84q-10 8 -18 0q4 -34 -2 -62q-26 -8 -52 0q-6 30 -2 70q-8 8 -18 0q-6 -50 2 -92z" fill="#9ea392"/><path d="M604 322v20" stroke="#858a79" stroke-width="2"/><ellipse cx="722" cy="508" rx="40" ry="5" fill="#000" opacity=".12"/><circle cx="706" cy="420" r="11" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M700.5 417.8l5.5 4.4l4.4 -5.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="728" cy="410" r="12" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M722 407.6l6 4.8l4.8 -6" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="744" cy="424" r="9" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M739.5 422.2l4.5 3.6l3.6 -4.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="718" cy="398" r="9" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M713.5 396.2l4.5 3.6l3.6 -4.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><path d="M690 432L754 432L746 506L698 506Z" fill="#7b8176"/><rect x="686" y="428" width="72" height="8" rx="4" fill="#6a7066"/><path d="M700 450q20 8 44 0" stroke="#666c60" stroke-width="3" fill="none"/><circle cx="672" cy="512" r="9" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M667.5 510.2l4.5 3.6l3.6 -4.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="772" cy="516" r="10" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M767 514l5 4l4 -5" fill="none" stroke="#a9ab9c" stroke-width="1"/><circle cx="650" cy="526" r="7" fill="#d2d3c5" stroke="#a9ab9c" stroke-width="1.2"/><path d="M646.5 524.6l3.5 2.8l2.8 -3.5" fill="none" stroke="#a9ab9c" stroke-width="1"/><rect x="760" y="486" width="22" height="14" rx="3" fill="#b9b7a5" transform="rotate(20 771 493)"/><path transform="translate(330 508) scale(1.5)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#5f5a47" opacity="0.45"/><path transform="translate(540 452) scale(1.1)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#5f5a47" opacity="0.4"/><path transform="translate(190 520) scale(0.9)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#66573f" opacity="0.45"/><path transform="translate(516 500) scale(0.6)" d="M-22 -2q4 -9 16 -7q10 -6 20 0q12 1 10 9q-2 8 -16 7q-12 5 -22 -1q-10 -2 -8 -8z" fill="#66573f" opacity="0.5"/><ellipse cx="280" cy="492" rx="12" ry="6" fill="#8b8e7f" opacity=".75"/><ellipse cx="280" cy="492" rx="15" ry="8" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><ellipse cx="460" cy="524" rx="11" ry="5.5" fill="#8b8e7f" opacity=".75"/><ellipse cx="460" cy="524" rx="14" ry="7.5" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><ellipse cx="20" cy="520" rx="10" ry="5" fill="#8b8e7f" opacity=".75"/><ellipse cx="20" cy="520" rx="13" ry="7" fill="none" stroke="#7a7d6f" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/><path d="M0 0L106 0M0 0L98.3 39.7M0 0L75 75M0 0L39.7 98.3M0 0L0 106M34 0Q27.4 5.3 31.5 12.7M31.5 12.7Q23.2 15.4 24 24M24 24Q15.4 23.2 12.7 31.5M12.7 31.5Q5.3 27.4 0 34M62 0Q49.9 9.7 57.5 23.2M57.5 23.2Q42.4 28.1 43.8 43.8M43.8 43.8Q28.1 42.4 23.2 57.5M23.2 57.5Q9.7 49.9 0 62M92 0Q74.1 14.4 85.3 34.5M85.3 34.5Q62.9 41.6 65.1 65.1M65.1 65.1Q41.6 62.9 34.5 85.3M34.5 85.3Q14.4 74.1 0 92" fill="none" stroke="#f2f4ec" stroke-width="1.3" opacity=".85"/><path d="M62 44v38" stroke="#f2f4ec" stroke-width="1"/><circle cx="62" cy="86" r="4" fill="#4d5246"/><path d="M56 82l-5 -3M56 87l-6 2M68 82l5 -3M68 87l6 2" stroke="#4d5246" stroke-width="1"/><g fill="#f0f0e4" opacity=".55"><circle cx="110" cy="130" r="2"/><circle cx="390" cy="120" r="1.5"/><circle cx="400" cy="40" r="2"/><circle cx="760" cy="200" r="2"/><circle cx="90" cy="250" r="1.5"/><circle cx="540" cy="300" r="1.5"/><circle cx="680" cy="330" r="2"/><circle cx="30" cy="330" r="1.5"/><circle cx="200" cy="230" r="2"/><circle cx="770" cy="60" r="1.5"/></g><rect width="800" height="540" fill="#5b6050" opacity=".07"/></svg>
+                  <svg class="compare-layer compare-after" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the same office after cleaning: clear window with sunlight, tidy desk, clean monitor, fresh carpet tiles and an empty bin." focusable="false"><defs><linearGradient id="compare-office-a-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e0f4"/><stop offset="1" stop-color="#effaff"/></linearGradient><clipPath id="compare-office-a-glass"><rect x="442" y="62" width="286" height="196"/></clipPath><linearGradient id="compare-office-a-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><radialGradient id="compare-office-a-glow"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="800" height="384" fill="#eaf5ed"/><ellipse cx="580" cy="170" rx="360" ry="240" fill="url(#compare-office-a-glow)"/><rect y="384" width="800" height="156" fill="#cfe6d5"/><path d="M-120.8 384L-46.4 384L-99.8 412L-183.1 412ZM28 384L102.4 384L66.8 412L-16.5 412ZM176.8 384L251.2 384L233.4 412L150.1 412ZM325.6 384L400 384L400 412L316.7 412ZM474.4 384L548.8 384L566.6 412L483.3 412ZM623.2 384L697.6 384L733.2 412L649.9 412ZM772 384L846.4 384L899.8 412L816.5 412ZM-99.8 412L-16.5 412L-70.6 446L-164.7 446ZM66.8 412L150.1 412L117.7 446L23.5 446ZM233.4 412L316.7 412L305.9 446L211.8 446ZM400 412L483.3 412L494.1 446L400 446ZM566.6 412L649.9 412L682.3 446L588.2 446ZM733.2 412L816.5 412L870.6 446L776.5 446ZM899.8 412L983.1 412L1058.8 446L964.7 446ZM-258.8 446L-164.7 446L-244.8 488L-352.3 488ZM-70.6 446L23.5 446L-29.9 488L-137.3 488ZM117.7 446L211.8 446L185.1 488L77.6 488ZM305.9 446L400 446L400 488L292.5 488ZM494.1 446L588.2 446L614.9 488L507.5 488ZM682.3 446L776.5 446L829.9 488L722.4 488ZM870.6 446L964.7 446L1044.8 488L937.3 488ZM-244.8 488L-137.3 488L-220 540L-344 540ZM-29.9 488L77.6 488L28 540L-96 540ZM185.1 488L292.5 488L276 540L152 540ZM400 488L507.5 488L524 540L400 540ZM614.9 488L722.4 488L772 540L648 540ZM829.9 488L937.3 488L1020 540L896 540ZM1044.8 488L1152.3 488L1268 540L1144 540Z" fill="#bfe0c8"/><path d="M-120.8 384L-468 540M-46.4 384L-344 540M28 384L-220 540M102.4 384L-96 540M176.8 384L28 540M251.2 384L152 540M325.6 384L276 540M400 384L400 540M474.4 384L524 540M548.8 384L648 540M623.2 384L772 540M697.6 384L896 540M772 384L1020 540M846.4 384L1144 540M920.8 384L1268 540M0 412H800M0 446H800M0 488H800" stroke="#a8d0b3" stroke-width="1.2" fill="none" opacity=".8"/><rect y="372" width="800" height="13" fill="#ffffff"/><rect y="384" width="800" height="2" fill="#a8d0b3" opacity=".7"/><rect x="150" y="62" width="200" height="118" rx="6" fill="#ffffff" stroke="#bfe0c8" stroke-width="5"/><rect x="210" y="181" width="80" height="6" rx="2" fill="#bfe0c8"/><g stroke="#1a7a3c" stroke-width="3" stroke-linecap="round" fill="none"><path d="M174 92l6 6l10 -12M174 120l6 6l10 -12M174 148l6 6l10 -12"/></g><g stroke="#bfe0c8" stroke-width="5" stroke-linecap="round"><path d="M204 94h96M204 122h70M204 150h110"/></g><rect x="222" y="175" width="22" height="6" rx="2" fill="#1a7a3c"/><rect x="250" y="175" width="22" height="6" rx="2" fill="#c9a14a"/><rect x="430" y="50" width="310" height="220" rx="8" fill="#ffffff" stroke="#c5dccb" stroke-width="2"/><g clip-path="url(#compare-office-a-glass)"><rect x="442" y="62" width="286" height="196" fill="url(#compare-office-a-sky)"/><circle cx="686" cy="100" r="32" fill="#fff3c4" opacity=".7"/><circle cx="686" cy="100" r="19" fill="#f2cf6b"/><path d="M462 112q10 -14 26 -8q12 -12 28 -2q14 0 14 12z" fill="#ffffff"/><rect x="452" y="168" width="42" height="90" fill="#b2dcbd"/><path d="M459 178h6v8h-6zM471 178h6v8h-6zM483 178h6v8h-6zM459 194h6v8h-6zM471 194h6v8h-6zM483 194h6v8h-6zM459 210h6v8h-6zM471 210h6v8h-6zM483 210h6v8h-6zM459 226h6v8h-6zM471 226h6v8h-6zM483 226h6v8h-6zM459 242h6v8h-6zM471 242h6v8h-6zM483 242h6v8h-6z" fill="#e6f6ea" opacity="0.8"/><rect x="498" y="132" width="50" height="126" fill="#86c298"/><path d="M505 142h6v8h-6zM517 142h6v8h-6zM529 142h6v8h-6zM505 158h6v8h-6zM517 158h6v8h-6zM529 158h6v8h-6zM505 174h6v8h-6zM517 174h6v8h-6zM529 174h6v8h-6zM505 190h6v8h-6zM517 190h6v8h-6zM529 190h6v8h-6zM505 206h6v8h-6zM517 206h6v8h-6zM529 206h6v8h-6zM505 222h6v8h-6zM517 222h6v8h-6zM529 222h6v8h-6zM505 238h6v8h-6zM517 238h6v8h-6zM529 238h6v8h-6z" fill="#e6f6ea" opacity="0.8"/><rect x="552" y="178" width="44" height="80" fill="#b2dcbd"/><path d="M559 188h6v8h-6zM571 188h6v8h-6zM583 188h6v8h-6zM559 204h6v8h-6zM571 204h6v8h-6zM583 204h6v8h-6zM559 220h6v8h-6zM571 220h6v8h-6zM583 220h6v8h-6zM559 236h6v8h-6zM571 236h6v8h-6zM583 236h6v8h-6z" fill="#e6f6ea" opacity="0.8"/><rect x="600" y="120" width="46" height="138" fill="#86c298"/><path d="M607 130h6v8h-6zM619 130h6v8h-6zM631 130h6v8h-6zM607 146h6v8h-6zM619 146h6v8h-6zM631 146h6v8h-6zM607 162h6v8h-6zM619 162h6v8h-6zM631 162h6v8h-6zM607 178h6v8h-6zM619 178h6v8h-6zM631 178h6v8h-6zM607 194h6v8h-6zM619 194h6v8h-6zM631 194h6v8h-6zM607 210h6v8h-6zM619 210h6v8h-6zM631 210h6v8h-6zM607 226h6v8h-6zM619 226h6v8h-6zM631 226h6v8h-6zM607 242h6v8h-6zM619 242h6v8h-6zM631 242h6v8h-6z" fill="#e6f6ea" opacity="0.8"/><rect x="650" y="160" width="40" height="98" fill="#b2dcbd"/><path d="M657 170h6v8h-6zM669 170h6v8h-6zM681 170h6v8h-6zM657 186h6v8h-6zM669 186h6v8h-6zM681 186h6v8h-6zM657 202h6v8h-6zM669 202h6v8h-6zM681 202h6v8h-6zM657 218h6v8h-6zM669 218h6v8h-6zM681 218h6v8h-6zM657 234h6v8h-6zM669 234h6v8h-6zM681 234h6v8h-6z" fill="#e6f6ea" opacity="0.8"/><rect x="692" y="190" width="40" height="68" fill="#86c298"/><path d="M699 200h6v8h-6zM711 200h6v8h-6zM723 200h6v8h-6zM699 216h6v8h-6zM711 216h6v8h-6zM723 216h6v8h-6zM699 232h6v8h-6zM711 232h6v8h-6zM723 232h6v8h-6zM699 248h6v8h-6zM711 248h6v8h-6zM723 248h6v8h-6z" fill="#e6f6ea" opacity="0.8"/><path d="M458 150L512 84M472 160L538 80" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M640 240L686 184" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g><rect x="534" y="62" width="6" height="196" fill="#ffffff"/><rect x="630" y="62" width="6" height="196" fill="#ffffff"/><rect x="440" y="60" width="290" height="12" rx="4" fill="#e3f0e6" stroke="#c5dccb" stroke-width="1.5"/><path d="M716 72v46" stroke="#c5dccb" stroke-width="1.5"/><circle cx="716" cy="121" r="3.5" fill="#c9a14a"/><rect x="442" y="62" width="286" height="196" fill="none" stroke="#c5dccb" stroke-width="1.5"/><rect x="418" y="266" width="334" height="13" rx="4" fill="#ffffff" stroke="#c5dccb" stroke-width="1.5"/><g class="compare-beam"><path d="M446 258L532 258L372 540L206 540Z" fill="url(#compare-office-a-beam)"/><path d="M546 258L628 258L560 540L404 540Z" fill="url(#compare-office-a-beam)"/><path d="M642 258L724 258L744 540L596 540Z" fill="url(#compare-office-a-beam)"/></g><ellipse cx="68" cy="508" rx="44" ry="6" fill="#000" opacity=".1"/><path d="M68 456Q56.4 407.8 22 372Q33.6 420.2 68 456Z" fill="#1a7a3c"/><path d="M68 456L22 372" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q68.8 392.5 44 334Q43.2 397.5 68 456Z" fill="#2f9d52"/><path d="M68 456L44 334" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q81 386 68 316Q55 386 68 456Z" fill="#1a7a3c"/><path d="M68 456L68 316" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q93.7 398.8 94 336Q68.3 393.2 68 456Z" fill="#2f9d52"/><path d="M68 456L94 336" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q103.1 422.7 116 376Q80.9 409.3 68 456Z" fill="#1a7a3c"/><path d="M68 456L116 376" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q75.9 406.7 58 360Q50.1 409.3 68 456Z" fill="#2f9d52"/><path d="M68 456L58 360" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M68 456Q86.9 408.6 80 358Q61.1 405.4 68 456Z" fill="#1a7a3c"/><path d="M68 456L80 358" stroke="#0b3d1e" stroke-width="1.5" opacity=".5"/><path d="M36 462L100 462L92 508L44 508Z" fill="#d3ab5c"/><rect x="30" y="452" width="76" height="13" rx="5" fill="#b98f3f"/><ellipse cx="320" cy="482" rx="210" ry="8" fill="#000" opacity=".12"/><rect x="252" y="338" width="246" height="58" fill="#a97c48" opacity=".55"/><rect x="140" y="338" width="112" height="142" rx="3" fill="#a97c48"/><path d="M140 384h112M140 432h112" stroke="#93673a" stroke-width="2"/><g fill="#fff4d6"><rect x="184" y="356" width="24" height="5" rx="2"/><rect x="184" y="404" width="24" height="5" rx="2"/><rect x="184" y="452" width="24" height="5" rx="2"/></g><rect x="492" y="338" width="14" height="142" rx="2" fill="#a97c48"/><rect x="124" y="322" width="400" height="17" rx="5" fill="#c99c66"/><path d="M134 326h380" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".4"/><rect x="322" y="300" width="16" height="16" fill="#0b3d1e"/><rect x="296" y="314" width="68" height="8" rx="4" fill="#0b3d1e"/><rect x="240" y="190" width="180" height="112" rx="9" fill="#0b3d1e"/><rect x="249" y="199" width="162" height="92" rx="3" fill="#f7fbf8"/><rect x="249" y="199" width="162" height="16" rx="3" fill="#1a7a3c"/><g fill="#bfe0c8"><rect x="264" y="262" width="16" height="20" rx="2"/><rect x="288" y="250" width="16" height="32" rx="2"/><rect x="312" y="238" width="16" height="44" rx="2"/></g><rect x="336" y="228" width="16" height="54" rx="2" fill="#1a7a3c"/><g stroke="#d6e6da" stroke-width="4" stroke-linecap="round"><path d="M366 232h32M366 246h24M366 260h32M366 274h18"/></g><path d="M254 240L296 202" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".7"/><rect x="150" y="314" width="80" height="8" rx="2" fill="#1a7a3c"/><rect x="154" y="308" width="72" height="6" rx="1" fill="#ffffff" stroke="#d6e6da"/><rect x="154" y="302" width="72" height="6" rx="1" fill="#ffffff" stroke="#d6e6da"/><rect x="404" y="300" width="22" height="22" rx="4" fill="#ffffff" stroke="#bfe0c8" stroke-width="2"/><path d="M426 305q10 0 10 6t-10 6" stroke="#bfe0c8" stroke-width="3" fill="none"/><path d="M476 306Q472.1 287.9 458 276Q461.9 294.1 476 306Z" fill="#1a7a3c"/><path d="M476 306Q482 286 476 266Q470 286 476 306Z" fill="#2f9d52"/><path d="M476 306Q490.9 295.5 496 278Q481.1 288.5 476 306Z" fill="#1a7a3c"/><path d="M462 304h28l-4 18h-20z" fill="#d3ab5c"/><ellipse cx="604" cy="506" rx="56" ry="6" fill="#000" opacity=".12"/><path d="M604 474L564 500M604 474L644 500M604 474V502" stroke="#9fb3a5" stroke-width="6" stroke-linecap="round"/><circle cx="562" cy="503" r="6" fill="#12602d"/><circle cx="646" cy="503" r="6" fill="#12602d"/><circle cx="604" cy="506" r="6" fill="#12602d"/><rect x="600" y="430" width="8" height="46" fill="#9fb3a5"/><rect x="600" y="398" width="8" height="24" fill="#9fb3a5"/><rect x="558" y="416" width="92" height="18" rx="9" fill="#1a7a3c"/><rect x="568" y="326" width="72" height="80" rx="16" fill="#1a7a3c"/><rect x="578" y="336" width="52" height="60" rx="10" fill="#259148"/><ellipse cx="722" cy="508" rx="40" ry="5" fill="#000" opacity=".12"/><path d="M690 432L754 432L746 506L698 506Z" fill="#0b3d1e"/><rect x="685" y="425" width="74" height="11" rx="5" fill="#ffffff" stroke="#bfe0c8" stroke-width="2"/><path d="M706 446v48M722 446v48M738 446v48" stroke="#1a7a3c" stroke-width="2" opacity=".6"/><g transform="translate(470 96)"><path class="compare-spark compare-spark-1" d="M0 -13Q2.1 -2.1 13 0Q2.1 2.1 0 13Q-2.1 2.1 -13 0Q-2.1 -2.1 0 -13Z"/></g><g transform="translate(336 70)"><path class="compare-spark compare-spark-2" d="M0 -9Q1.4 -1.4 9 0Q1.4 1.4 0 9Q-1.4 1.4 -9 0Q-1.4 -1.4 0 -9Z"/></g><g transform="translate(418 196)"><path class="compare-spark compare-spark-3" d="M0 -10Q1.6 -1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6 -10 0Q-1.6 -1.6 0 -10Z"/></g><g transform="translate(300 508)"><path class="compare-spark compare-spark-4" d="M0 -12Q1.9 -1.9 12 0Q1.9 1.9 0 12Q-1.9 1.9 -12 0Q-1.9 -1.9 0 -12Z"/></g><g transform="translate(764 424)"><path class="compare-spark compare-spark-1" d="M0 -9Q1.4 -1.4 9 0Q1.4 1.4 0 9Q-1.4 1.4 -9 0Q-1.4 -1.4 0 -9Z"/></g><g transform="translate(514 316)"><path class="compare-spark compare-spark-2" d="M0 -9Q1.4 -1.4 9 0Q1.4 1.4 0 9Q-1.4 1.4 -9 0Q-1.4 -1.4 0 -9Z"/></g><g transform="translate(160 500)"><path class="compare-spark compare-spark-3" d="M0 -8Q1.3 -1.3 8 0Q1.3 1.3 0 8Q-1.3 1.3 -8 0Q-1.3 -1.3 0 -8Z"/></g><g transform="translate(660 350)"><path class="compare-spark compare-spark-4" d="M0 -8Q1.3 -1.3 8 0Q1.3 1.3 0 8Q-1.3 1.3 -8 0Q-1.3 -1.3 0 -8Z"/></g></svg>
+                </div>
+                <span class="compare-label compare-label-before" aria-hidden="true">Before</span>
+                <span class="compare-label compare-label-after" aria-hidden="true">After</span>
+              </div>
+              <div class="compare-handle">
+                <span class="compare-line" aria-hidden="true"></span>
+                <div class="compare-grip" role="slider" tabindex="0" aria-label="Before and after divider, home scene" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half before, half after" data-compare-grip>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg>
+                </div>
+              </div>
+            </div>
+            <figcaption class="compare-note">Illustration, not a photo. Drag the handle, or focus it and use the arrow keys.</figcaption>
+          </figure>
+        </div>
+
+        <div class="compare-side">
+          <ul class="compare-points">
+            <li class="compare-point">
+              <span class="compare-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></span>
+              <div><strong>Clear windows</strong><p>Window Wash lets the daylight back in.</p></div>
+            </li>
+            <li class="compare-point">
+              <span class="compare-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 14h12M8 14V6a2 2 0 0 1 4 0M14 10h2a2 2 0 0 1 2 2v2"/></svg></span>
+              <div><strong>Fresh carpets</strong><p>Vacuum and Carpet Steam for carpets and rugs that feel fresh again.</p></div>
+            </li>
+            <li class="compare-point">
+              <span class="compare-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+              <div><strong>Tidy workspaces</strong><p>The Office Package covers window wash, vacuum, carpet steam and garbage disposal.</p></div>
+            </li>
+          </ul>
+          <div class="compare-cta">
+            <a class="btn primary compare-btn" href="#quote" data-compare-cta>Get a Free Quote</a>
+            <p class="compare-cta-note">Free quotes and customized cleaning plans in the Charlotte, North Carolina area.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Your Clean (planner.css / planner.js) -->
+  <section id="planner" class="tint" aria-labelledby="planner-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Plan Your Clean</span>
+        <h2 id="planner-title">Build your clean in a few taps</h2>
+        <p>Answer a few quick questions and finish with a free quote request, ready to send.</p>
+      </div>
+
+      <p class="planner-nojs" id="planner-nojs">Tell us about your space in the <a href="#quote">quote form</a> and we will reply with a free quote.</p>
+
+      <div class="card planner-card" id="planner-card" data-step="1" data-space="" hidden>
+
+        <div class="planner-progress">
+          <p class="planner-progress-label" id="planner-progress-label" aria-live="polite">Step 1 of 5: Space</p>
+          <div class="planner-track">
+            <div class="planner-bar" id="planner-bar" role="progressbar" aria-labelledby="planner-progress-label" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+              <span class="planner-bar-fill" id="planner-bar-fill"></span>
+            </div>
+            <ol class="planner-dots" aria-hidden="true">
+              <li class="planner-dot"><span class="planner-dot-num">1</span><span class="planner-dot-label">Space</span></li>
+              <li class="planner-dot"><span class="planner-dot-num">2</span><span class="planner-dot-label">Size</span></li>
+              <li class="planner-dot"><span class="planner-dot-num">3</span><span class="planner-dot-label">Services</span></li>
+              <li class="planner-dot"><span class="planner-dot-num">4</span><span class="planner-dot-label">How often</span></li>
+              <li class="planner-dot"><span class="planner-dot-num">5</span><span class="planner-dot-label">Your plan</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="planner-stage">
+
+          <!-- Step 1: space -->
+          <div class="planner-panel" data-planner-panel="1">
+            <h3 class="planner-q" id="planner-q1" tabindex="-1">Is it a home or an office?</h3>
+            <div class="planner-spaces" role="group" aria-labelledby="planner-q1">
+              <button type="button" class="planner-space" data-planner-space="home" aria-pressed="false">
+                <svg class="planner-space-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M8 30L32 10l24 20"/>
+                  <path d="M14 26v28h36V26"/>
+                  <path d="M27 54V40h10v14"/>
+                  <path d="M42 15v-5h5v9"/>
+                  <rect x="19" y="32" width="7" height="7" rx="1"/>
+                  <rect x="38" y="32" width="7" height="7" rx="1"/>
+                </svg>
+                <span class="planner-space-name">Home</span>
+                <span class="planner-space-note">House, apartment or condo</span>
+              </button>
+              <button type="button" class="planner-space" data-planner-space="office" aria-pressed="false">
+                <svg class="planner-space-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="16" y="8" width="26" height="46" rx="2"/>
+                  <path d="M42 26h8a2 2 0 0 1 2 2v26"/>
+                  <path d="M8 54h48"/>
+                  <path d="M23 17h3M32 17h3M23 26h3M32 26h3M23 35h3M32 35h3"/>
+                  <path d="M26 54v-9h6v9"/>
+                </svg>
+                <span class="planner-space-name">Office</span>
+                <span class="planner-space-note">Suite, floor or building</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: size -->
+          <div class="planner-panel" data-planner-panel="2" hidden>
+            <h3 class="planner-q" id="planner-q2" tabindex="-1">How big is the space?</h3>
+
+            <div class="planner-size-home" id="planner-size-home">
+              <div class="planner-stepper" role="group" aria-labelledby="planner-beds-label">
+                <span class="planner-stepper-label" id="planner-beds-label">Bedrooms</span>
+                <span class="planner-stepper-ctrl">
+                  <button type="button" class="planner-step-btn" data-planner-stepper="beds" data-planner-dir="-1" aria-label="Fewer bedrooms">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>
+                  </button>
+                  <span class="planner-stepper-value" id="planner-beds-value" aria-live="polite">2</span>
+                  <button type="button" class="planner-step-btn" data-planner-stepper="beds" data-planner-dir="1" aria-label="More bedrooms">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12M12 6v12"/></svg>
+                  </button>
+                </span>
+              </div>
+              <div class="planner-stepper" role="group" aria-labelledby="planner-baths-label">
+                <span class="planner-stepper-label" id="planner-baths-label">Bathrooms</span>
+                <span class="planner-stepper-ctrl">
+                  <button type="button" class="planner-step-btn" data-planner-stepper="baths" data-planner-dir="-1" aria-label="Fewer bathrooms">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>
+                  </button>
+                  <span class="planner-stepper-value" id="planner-baths-value" aria-live="polite">1</span>
+                  <button type="button" class="planner-step-btn" data-planner-stepper="baths" data-planner-dir="1" aria-label="More bathrooms">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12M12 6v12"/></svg>
+                  </button>
+                </span>
+              </div>
+              <p class="planner-help">A rough count is fine. We confirm the details with you.</p>
+            </div>
+
+            <div class="planner-size-office" id="planner-size-office" hidden>
+              <div class="planner-chips" role="group" aria-labelledby="planner-q2">
+                <button type="button" class="planner-chip" data-planner-size="Small suite" aria-pressed="false">Small suite</button>
+                <button type="button" class="planner-chip" data-planner-size="One floor" aria-pressed="false">One floor</button>
+                <button type="button" class="planner-chip" data-planner-size="Multiple floors" aria-pressed="false">Multiple floors</button>
+              </div>
+              <p class="planner-help">An approximate size is fine. We confirm the details with you.</p>
+            </div>
+          </div>
+
+          <!-- Step 3: services -->
+          <div class="planner-panel" data-planner-panel="3" hidden>
+            <h3 class="planner-q" id="planner-q3" tabindex="-1">What would you like done?</h3>
+            <p class="planner-help planner-help-top" id="planner-services-help">Choose as many as you like. Not sure yet? Skip ahead and we will help you choose.</p>
+            <div class="planner-chips" id="planner-services" role="group" aria-labelledby="planner-q3" aria-describedby="planner-services-help"></div>
+          </div>
+
+          <!-- Step 4: frequency -->
+          <div class="planner-panel" data-planner-panel="4" hidden>
+            <h3 class="planner-q" id="planner-q4" tabindex="-1">How often would you like us?</h3>
+            <div class="planner-chips planner-chips-freq" role="group" aria-labelledby="planner-q4">
+              <button type="button" class="planner-chip" data-planner-freq="One time" aria-pressed="false">One time</button>
+              <button type="button" class="planner-chip" data-planner-freq="Weekly" aria-pressed="false">Weekly</button>
+              <button type="button" class="planner-chip" data-planner-freq="Every two weeks" aria-pressed="false">Every two weeks</button>
+              <button type="button" class="planner-chip" data-planner-freq="Monthly" aria-pressed="false">Monthly</button>
+            </div>
+            <p class="planner-help">We are open Monday to Friday, 9:00 am to 5:00 pm.</p>
+          </div>
+
+          <!-- Step 5: summary -->
+          <div class="planner-panel" data-planner-panel="5" hidden>
+            <h3 class="planner-q" id="planner-q5" tabindex="-1">Your plan</h3>
+            <dl class="planner-summary" id="planner-summary">
+              <div class="planner-row">
+                <dt>Space</dt>
+                <dd id="planner-sum-space"></dd>
+                <button type="button" class="planner-edit" data-planner-goto="1" aria-label="Change space">Change</button>
+              </div>
+              <div class="planner-row">
+                <dt>Size</dt>
+                <dd id="planner-sum-size"></dd>
+                <button type="button" class="planner-edit" data-planner-goto="2" aria-label="Change size">Change</button>
+              </div>
+              <div class="planner-row">
+                <dt>Services</dt>
+                <dd id="planner-sum-services"></dd>
+                <button type="button" class="planner-edit" data-planner-goto="3" aria-label="Change services">Change</button>
+              </div>
+              <div class="planner-row">
+                <dt>How often</dt>
+                <dd id="planner-sum-freq"></dd>
+                <button type="button" class="planner-edit" data-planner-goto="4" aria-label="Change how often">Change</button>
+              </div>
+            </dl>
+            <button type="button" class="btn primary planner-send" id="planner-send">Send this for a free quote</button>
+            <p class="planner-help">This fills in the quote form for you. Add your name and email there, then press Send.</p>
+            <p class="planner-status" id="planner-status" role="status" aria-live="polite"></p>
+          </div>
+
+        </div>
+
+        <div class="planner-nav">
+          <div class="planner-nav-btns">
+            <button type="button" class="btn ghost planner-back" id="planner-back">Back</button>
+            <button type="button" class="btn primary planner-next" id="planner-next" aria-describedby="planner-hint">Next</button>
+          </div>
+          <p class="planner-hint" id="planner-hint"></p>
+          <button type="button" class="planner-reset" id="planner-reset">Start over</button>
+        </div>
+
+        <div class="planner-art" id="planner-art">
+          <svg class="planner-scene" viewBox="0 0 320 230" role="img" aria-label="A drawing of your space that gains sparkles as you add to your plan" focusable="false">
+            <ellipse cx="160" cy="204" rx="132" ry="14" fill="#bfe0c8"/>
+
+            <!-- Home -->
+            <g class="planner-scene-home">
+              <rect x="196" y="62" width="18" height="40" rx="2" fill="#ffffff" stroke="#0b3d1e" stroke-width="3"/>
+              <rect x="96" y="104" width="128" height="98" rx="4" fill="#ffffff" stroke="#0b3d1e" stroke-width="3"/>
+              <path d="M80 110L160 46l80 64z" fill="#1a7a3c" stroke="#0b3d1e" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="146" y="150" width="28" height="52" rx="3" fill="#0b3d1e"/>
+              <circle cx="168" cy="178" r="2.200" fill="#c9a14a"/>
+              <rect x="108" y="122" width="28" height="28" rx="3" fill="#bfe0c8" stroke="#0b3d1e" stroke-width="3"/>
+              <path d="M122 122v28M108 136h28" stroke="#0b3d1e" stroke-width="2"/>
+              <rect x="184" y="122" width="28" height="28" rx="3" fill="#bfe0c8" stroke="#0b3d1e" stroke-width="3"/>
+              <path d="M198 122v28M184 136h28" stroke="#0b3d1e" stroke-width="2"/>
+              <g class="planner-shine" stroke="#ffffff" stroke-width="2.400" stroke-linecap="round">
+                <path d="M112 132l7-7M126 146l7-7M188 132l7-7M202 146l7-7"/>
+              </g>
+              <circle cx="78" cy="192" r="15" fill="#1a7a3c"/>
+              <circle cx="60" cy="197" r="10" fill="#5fae6e"/>
+              <circle cx="246" cy="194" r="13" fill="#1a7a3c"/>
+              <circle cx="262" cy="198" r="9" fill="#5fae6e"/>
+            </g>
+
+            <!-- Office -->
+            <g class="planner-scene-office">
+              <rect x="204" y="118" width="54" height="84" rx="3" fill="#ffffff" stroke="#0b3d1e" stroke-width="3"/>
+              <path d="M216 134h30M216 150h30M216 166h30" stroke="#bfe0c8" stroke-width="7" stroke-linecap="round"/>
+              <rect x="102" y="40" width="108" height="162" rx="4" fill="#ffffff" stroke="#0b3d1e" stroke-width="3"/>
+              <rect x="102" y="40" width="108" height="14" rx="4" fill="#1a7a3c" stroke="#0b3d1e" stroke-width="3"/>
+              <g fill="#bfe0c8" stroke="#0b3d1e" stroke-width="2.400">
+                <rect x="114" y="66" width="22" height="20" rx="2"/><rect x="145" y="66" width="22" height="20" rx="2"/><rect x="176" y="66" width="22" height="20" rx="2"/>
+                <rect x="114" y="96" width="22" height="20" rx="2"/><rect x="145" y="96" width="22" height="20" rx="2"/><rect x="176" y="96" width="22" height="20" rx="2"/>
+                <rect x="114" y="126" width="22" height="20" rx="2"/><rect x="145" y="126" width="22" height="20" rx="2"/><rect x="176" y="126" width="22" height="20" rx="2"/>
+              </g>
+              <g class="planner-shine" stroke="#ffffff" stroke-width="2.400" stroke-linecap="round">
+                <path d="M118 76l6-6M149 106l6-6M180 76l6-6M118 136l6-6M180 136l6-6M149 76l6-6"/>
+              </g>
+              <rect x="142" y="162" width="28" height="40" rx="3" fill="#0b3d1e"/>
+              <path d="M156 162v40" stroke="#bfe0c8" stroke-width="2"/>
+              <circle cx="74" cy="194" r="13" fill="#1a7a3c"/>
+              <circle cx="58" cy="198" r="9" fill="#5fae6e"/>
+            </g>
+
+            <!-- Steam, shown with Carpet Steam -->
+            <g class="planner-steam" fill="none" stroke="#5fae6e" stroke-width="3" stroke-linecap="round">
+              <path class="planner-steam-wisp" d="M40 186c-6-8 6-12 0-20s6-12 0-20"/>
+              <path class="planner-steam-wisp" d="M282 186c-6-8 6-12 0-20s6-12 0-20"/>
+            </g>
+
+            <!-- Sparkles -->
+            <g transform="translate(62 84)"><path class="planner-spark" fill="#c9a14a" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(262 70) scale(.8)"><path class="planner-spark" fill="#1a7a3c" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(160 20) scale(.9)"><path class="planner-spark" fill="#c9a14a" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(36 128) scale(.6)"><path class="planner-spark" fill="#1a7a3c" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(288 122) scale(.7)"><path class="planner-spark" fill="#c9a14a" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(88 36) scale(.6)"><path class="planner-spark" fill="#1a7a3c" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(238 30) scale(.55)"><path class="planner-spark" fill="#c9a14a" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+            <g transform="translate(296 178) scale(.5)"><path class="planner-spark" fill="#1a7a3c" d="M0-12c1.200 7.200 4.800 10.800 12 12-7.200 1.200-10.800 4.800-12 12-1.200-7.200-4.800-10.800-12-12 7.200-1.200 10.800-4.800 12-12z"/></g>
+          </svg>
+          <p class="planner-art-caption" id="planner-art-caption">Every choice adds a little more sparkle.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <div class="band">
     <svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2c3 18 12 27 30 30-18 3-27 12-30 30-3-18-12-27-30-30 18-3 27-12 30-30z" fill="#fff"/></svg>
     <div class="wrap">
@@ -439,9 +854,31 @@
         <h2>A Cleaner, Healthier, More Prestigious Space</h2>
         <p><strong>Get 20% off</strong> this month when you try our services.</p>
       </div>
-      <a class="btn" href="#quote">Claim Your Free Quote</a>
+      <a class="btn" href="#quote">Get a Free Quote</a>
     </div>
   </div>
+
+  <!-- Reviews: stays hidden until REVIEWS in growth.js has entries -->
+  <section id="growth-reviews" class="growth-reviews" data-growth-reviews aria-labelledby="growth-reviews-title" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Reviews</span>
+        <h2 id="growth-reviews-title">What our customers say</h2>
+      </div>
+      <div class="growth-reviews-view" data-growth-reviews-view role="region" aria-roledescription="carousel" aria-label="Customer reviews" tabindex="0">
+        <ul class="growth-reviews-track" data-growth-reviews-track></ul>
+      </div>
+      <div class="growth-reviews-nav" data-growth-reviews-nav>
+        <button type="button" class="growth-reviews-arrow" data-growth-reviews-prev aria-label="Previous review">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="growth-reviews-dots" data-growth-reviews-dots></div>
+        <button type="button" class="growth-reviews-arrow" data-growth-reviews-next aria-label="Next review">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <section id="faq" class="tint">
     <div class="wrap">
@@ -460,7 +897,7 @@
         </details>
         <details>
           <summary>Do you clean offices as well as homes?</summary>
-          <p>Yes. Our Office Package covers window washing, vacuuming, carpet steaming and garbage disposal in a single visit.</p>
+          <p>Yes. Our Office Package covers window wash, vacuum, carpet steam and garbage disposal in a single visit.</p>
         </details>
         <details>
           <summary>Can I book just one service?</summary>
@@ -482,15 +919,15 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Contact Us</span>
-        <h2>Get a free quote</h2>
-        <p>We stay in constant communication with our customers until the job is done. For a free quote, questions or special requests, just drop us a line.</p>
+        <h2>Tell us what you need</h2>
+        <p>For a free quote, questions or special requests, send us a message.</p>
       </div>
       <div class="contact">
         <form class="quote" id="quote" novalidate>
-          <h3>Tell us about your space</h3>
+          <h3>Quote request</h3>
           <div class="row2">
             <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"></div>
-            <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="form-note"></div>
           </div>
           <div class="row2">
             <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -510,27 +947,38 @@
           </div>
           <div class="field"><label for="f-msg">What are you looking for?</label><textarea id="f-msg" name="message" placeholder="Let us know the details, and we'll contact you with a quote."></textarea></div>
           <button class="btn primary" type="submit">Send</button>
-          <p class="form-note" id="form-note">Pressing Send opens your email app with your request filled in.</p>
+          <p class="form-note" id="form-note" role="status" aria-live="polite">Pressing Send opens your email app with your request filled in.</p>
         </form>
 
         <div class="info">
           <div class="block">
-            <h3>Prestigious Glow</h3>
+            <h3>Prestigious Glow Cleaning</h3>
             <p>Charlotte, North Carolina, United States</p>
             <p data-phone-wrap hidden><a data-phone></a></p>
             <p><a data-email></a></p>
           </div>
           <div class="block">
             <h3>Hours</h3>
+            <span class="growth-open" data-growth-open hidden title="Hours are shown in Charlotte time">
+              <span class="growth-open-dot" aria-hidden="true"></span>
+              <span class="growth-open-text"><span class="growth-open-state"></span><span class="growth-open-detail"></span></span>
+            </span>
             <table class="hours">
-              <tr data-day="1"><td>Mon</td><td>9:00 am – 5:00 pm</td></tr>
-              <tr data-day="2"><td>Tue</td><td>9:00 am – 5:00 pm</td></tr>
-              <tr data-day="3"><td>Wed</td><td>9:00 am – 5:00 pm</td></tr>
-              <tr data-day="4"><td>Thu</td><td>9:00 am – 5:00 pm</td></tr>
-              <tr data-day="5"><td>Fri</td><td>9:00 am – 5:00 pm</td></tr>
+              <tr data-day="1"><td>Mon</td><td>9:00 am to 5:00 pm</td></tr>
+              <tr data-day="2"><td>Tue</td><td>9:00 am to 5:00 pm</td></tr>
+              <tr data-day="3"><td>Wed</td><td>9:00 am to 5:00 pm</td></tr>
+              <tr data-day="4"><td>Thu</td><td>9:00 am to 5:00 pm</td></tr>
+              <tr data-day="5"><td>Fri</td><td>9:00 am to 5:00 pm</td></tr>
               <tr data-day="6"><td>Sat</td><td>Closed</td></tr>
               <tr data-day="0"><td>Sun</td><td>Closed</td></tr>
             </table>
+          </div>
+          <div class="growth-share-block">
+            <p class="growth-share-note">Know someone who could use a hand with the cleaning?</p>
+            <button type="button" class="growth-share" data-growth-share>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.700l6.800-4M8.600 13.300l6.800 4"/></svg>
+              <span>Share with a friend</span>
+            </button>
           </div>
         </div>
       </div>
@@ -545,14 +993,17 @@
     <nav aria-label="Footer">
       <a href="#about">Who We Are</a>
       <a href="#services">Services</a>
+      <a href="#clips">Animations</a>
       <a href="#how">How It Works</a>
+      <a href="#results">The Difference</a>
+      <a href="#planner">Plan Your Clean</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
   <div class="wrap">
     <span>Est. 2024 &amp; Powered by Cleanliness</span>
-    <span>Copyright © <span id="year">2026</span> Prestigious Glow. All Rights Reserved.</span>
+    <span>Copyright © <span id="year">2026</span> Prestigious Glow Cleaning. All Rights Reserved.</span>
   </div>
 </footer>
 
@@ -560,7 +1011,7 @@
 
 <script>
   // ---- Business details: edit these two lines ----
-  const PHONE = '';                               // e.g. '704-555-0123'. Leave '' to hide the phone number.
+  const PHONE = '';                               // Put the business phone number between the quotes. Leave '' to hide it.
   const EMAIL = 'Support@prestigious-glow.com';
   // ------------------------------------------------
 
@@ -571,7 +1022,14 @@
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
-  const today = document.querySelector('tr[data-day="' + new Date().getDay() + '"]');
+  // Highlight today's row using Charlotte time, the same clock the open badge uses.
+  let dayIdx = new Date().getDay();
+  try {
+    const wd = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date());
+    const i = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(wd);
+    if (i !== -1) dayIdx = i;
+  } catch (err) { /* keep the device's own weekday */ }
+  const today = document.querySelector('tr[data-day="' + dayIdx + '"]');
   if (today) today.classList.add('today');
 
   const toggle = document.querySelector('.menu-toggle'), nav = document.getElementById('nav');
@@ -579,7 +1037,7 @@
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
   });
-  nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
 
   const form = document.getElementById('quote'), note = document.getElementById('form-note');
   form.addEventListener('submit', e => {
@@ -588,6 +1046,7 @@
     if (!/^\S+@\S+\.\S+$/.test(d.email || '')) {
       note.textContent = 'Please enter your email address so we can reply.';
       note.style.color = '#b3261e';
+      form.email.setAttribute('aria-invalid', 'true');
       form.email.focus();
       return;
     }
@@ -601,14 +1060,20 @@
       d.message || ''
     ].join('\n');
     location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + (d.name || d.email)) + '&body=' + encodeURIComponent(body);
+    form.email.removeAttribute('aria-invalid');
     note.style.color = '';
     note.textContent = 'Your email app should now be open with the request. Press send there to finish.';
   });
 
   // Service links preselect the form's service
-  document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
-    document.getElementById('f-service').value = a.dataset.service;
-  }));
+  // (delegated, so links that modules add later are covered too)
+  document.addEventListener('click', e => {
+    const a = e.target.closest ? e.target.closest('[data-service]') : null;
+    const sel = document.getElementById('f-service');
+    if (!a || !sel) return;
+    const want = a.dataset.service;
+    if ([...sel.options].some(o => o.value === want)) sel.value = want;
+  });
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('.section-head, .card, .steps li, .faq details, .band .wrap, form.quote, .info');
@@ -625,5 +1090,9 @@
     io2.observe(hero); io2.observe(contact);
   }
 </script>
+<script src="clips.js" defer onerror="var c=document.getElementById('clips');if(c)c.classList.add('clips-failed')"></script>
+<script src="compare.js" defer></script>
+<script src="planner.js" defer></script>
+<script src="growth.js" defer></script>
 </body>
 </html>
