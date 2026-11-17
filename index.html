@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0b3d1e;
@@ -147,13 +147,6 @@
   .chip { display: inline-flex; align-items: center; min-height: 44px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 0.9rem; color: var(--ink); text-decoration: none; }
   a.chip:hover { border-color: var(--sky-deep); color: var(--sky-deep); }
 
-  /* How it works */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
-  .steps li { position: relative; padding: 28px 28px 28px 28px; border-radius: var(--radius); background: var(--sky-pale); counter-increment: step; }
-  .steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; font-size: 1.1rem; margin-bottom: 18px; }
-  .steps h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
-  .steps p { color: var(--ink-soft); font-size: 0.97rem; }
-
   /* Offer band */
   .band { position: relative; overflow: hidden; background: linear-gradient(135deg, #0b3d1e 0%, #0d5527 60%, #1a7a3c 100%); color: #fff; padding: 76px 0; }
   .band .wrap { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
@@ -232,7 +225,6 @@
     .package { grid-template-columns: 1fr; }
     section { padding: 60px 0; }
     .strip ul { grid-template-columns: 1fr 1fr; }
-    .steps { grid-template-columns: 1fr; }
     .band { padding: 60px 0; }
     .band .wrap { grid-template-columns: 1fr; }
     .quote-bar {
@@ -261,7 +253,6 @@
   @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
 
   /* Integration: module sections */
-  .tint .steps li { background: var(--paper); }
   .bar .growth-open { display: none; margin-left: auto; min-width: 0; }
   .bar .growth-open .growth-open-detail { display: none; }
   @media (min-width: 1200px) { .bar .growth-open { display: inline-flex; } }
@@ -273,6 +264,9 @@
 <link rel="stylesheet" href="compare.css">
 <link rel="stylesheet" href="planner.css">
 <link rel="stylesheet" href="growth.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="wipe.css">
+<link rel="stylesheet" href="finish.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -290,6 +284,7 @@
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 
 <div class="promo"><strong>Get 20% off</strong> this month when you try our services.</div>
 
@@ -317,7 +312,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <div class="hero">
     <div class="wrap">
@@ -523,26 +518,350 @@
     </div>
   </section>
 
-  <section id="how" class="tint">
+  <!-- Scroll story for "How It Works". Prefix: story-. Needs story.css and story.js. Replaces the old <section id="how">. -->
+  <section id="how" class="tint story-section" data-story>
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">How It Works</span>
         <h2>From first message to a sparkling space</h2>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>Request a free quote</h3>
-          <p>Tell us about your home or office and what you need using the form below.</p>
-        </li>
-        <li>
-          <h3>We tailor the plan</h3>
-          <p>We go over your needs and preferences with you and shape the cleaning around your space.</p>
-        </li>
-        <li>
-          <h3>Enjoy the glow</h3>
-          <p>We arrive, clean, and stay in touch with you until the job is done.</p>
-        </li>
-      </ol>
+
+      <div class="story-layout" data-story-layout>
+
+        <figure class="story-figure" data-story-figure>
+          <div class="story-stage" data-story-stage>
+            <svg class="story-svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="story-art-title" focusable="false">
+              <title id="story-art-title">Illustration: a dusty little house gets a free quote, a tailored cleaning plan, and ends up sparkling clean.</title>
+              <defs>
+                <linearGradient id="story-g-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#f6f9ea"/><stop offset="1" stop-color="#e2f2e6"/>
+                </linearGradient>
+                <radialGradient id="story-g-sun" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#fbe3a0" stop-opacity=".95"/><stop offset=".45" stop-color="#f7d98a" stop-opacity=".45"/><stop offset="1" stop-color="#f7d98a" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="story-g-halo" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#ffeeb8" stop-opacity=".95"/><stop offset=".55" stop-color="#ffe7a3" stop-opacity=".4"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="story-g-ground" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b9e2c3"/><stop offset=".5" stop-color="#93cda3"/>
+                </linearGradient>
+                <linearGradient id="story-g-glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#cdeef0"/><stop offset=".6" stop-color="#eefaf2"/><stop offset="1" stop-color="#fff7dc"/>
+                </linearGradient>
+                <linearGradient id="story-g-beam" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fbe19a" stop-opacity=".75"/><stop offset="1" stop-color="#fbe19a" stop-opacity=".12"/>
+                </linearGradient>
+                <linearGradient id="story-g-sweep" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff3c4" stop-opacity="0"/><stop offset=".5" stop-color="#fffbe6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="story-g-roof" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#17783a"/><stop offset=".55" stop-color="#0d5527"/><stop offset="1" stop-color="#0b3d1e"/>
+                </linearGradient>
+                <linearGradient id="story-g-board" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#d8b461"/><stop offset="1" stop-color="#b98f3a"/>
+                </linearGradient>
+                <clipPath id="story-c-grime"><rect class="story-clip-rect" x="80" y="60" width="440" height="400"/></clipPath>
+                <clipPath id="story-c-room"><rect x="160" y="232" width="280" height="190" rx="3"/></clipPath>
+                <clipPath id="story-c-w1"><rect x="180" y="248" width="66" height="80" rx="3"/></clipPath>
+                <clipPath id="story-c-w2"><rect x="354" y="248" width="66" height="80" rx="3"/></clipPath>
+                <path id="story-star" d="M0-10C1.4-3.6 3.6-1.4 10 0 3.6 1.4 1.4 3.6 0 10-1.4 3.6-3.6 1.4-10 0-3.6-1.4-1.4-3.6 0-10Z"/>
+              </defs>
+
+              <!-- Backdrop -->
+              <rect x="-400" y="-300" width="1400" height="1200" fill="url(#story-g-sky)"/>
+              <g transform="translate(486 92)"><g class="story-sun">
+                <circle r="150" fill="url(#story-g-sun)"/>
+                <circle r="27" fill="#f9dc8c"/>
+              </g></g>
+              <g class="story-clouds" fill="#fff">
+                <g opacity=".95"><ellipse cx="96" cy="86" rx="46" ry="15"/><ellipse cx="74" cy="76" rx="22" ry="14"/><ellipse cx="108" cy="70" rx="26" ry="18"/></g>
+                <g opacity=".8"><ellipse cx="392" cy="58" rx="34" ry="11"/><ellipse cx="380" cy="50" rx="17" ry="11"/><ellipse cx="404" cy="47" rx="18" ry="12"/></g>
+              </g>
+              <path d="M-400 420C-190 350 40 366 200 392c130 21 270-52 440-20 150 28 250 6 360-12v600H-400z" fill="#d2ead8"/>
+              <g>
+                <rect x="88" y="372" width="7" height="46" rx="3" fill="#7fae8b"/>
+                <circle cx="92" cy="356" r="31" fill="#a6d6b2"/><circle cx="78" cy="372" r="19" fill="#97cca5"/>
+                <rect x="521" y="382" width="6" height="40" rx="3" fill="#7fae8b"/>
+                <circle cx="524" cy="368" r="25" fill="#a6d6b2"/><circle cx="537" cy="382" r="15" fill="#97cca5"/>
+              </g>
+              <ellipse cx="300" cy="700" rx="900" ry="276" fill="url(#story-g-ground)"/>
+              <g fill="#a9dab5" opacity=".7">
+                <ellipse cx="150" cy="478" rx="90" ry="7"/><ellipse cx="430" cy="494" rx="110" ry="8"/><ellipse cx="310" cy="462" rx="60" ry="5"/>
+              </g>
+              <g fill="#eef4e2" opacity=".85">
+                <ellipse cx="300" cy="458" rx="20" ry="5"/><ellipse cx="292" cy="477" rx="27" ry="6.500"/><ellipse cx="305" cy="500" rx="35" ry="8"/>
+              </g>
+              <g stroke="#2f8f52" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <path d="M62 470v-13M62 462l-6-7M62 462l6-7"/><path d="M548 474v-13M548 466l-6-7M548 466l6-7"/><path d="M470 500v-11M470 494l-5-6M470 494l5-6"/>
+              </g>
+              <g fill="#e9c96a"><circle cx="62" cy="455" r="4"/><circle cx="548" cy="459" r="4"/><circle cx="470" cy="487" r="3.4"/></g>
+              <rect class="story-dull" x="-400" y="-300" width="1400" height="1200" fill="#d3d6c6" opacity="0"/>
+
+              <!-- House (camera group) -->
+              <g class="story-cam">
+                <g transform="translate(300 300)"><circle class="story-halo" r="262" fill="url(#story-g-halo)"/></g>
+                <ellipse cx="300" cy="441" rx="212" ry="10" fill="#0b3d1e" opacity=".14"/>
+
+                <rect x="368" y="134" width="32" height="70" rx="3" fill="#efe5cc"/>
+                <rect x="392" y="134" width="8" height="70" fill="#0b3d1e" opacity=".07"/>
+                <rect x="362" y="126" width="44" height="11" rx="4" fill="#0d5527"/>
+
+                <path d="M300 108 486 222H114z" fill="url(#story-g-roof)" stroke="#0d5527" stroke-width="10" stroke-linejoin="round"/>
+                <path d="M300 104 110 221" fill="none" stroke="#2c9651" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+                <g fill="none" stroke="#0b3d1e" stroke-width="2" stroke-linecap="round" opacity=".28">
+                  <path d="M196 200h38M366 200h38M246 168h30M324 168h30M150 214h34M416 214h34"/>
+                </g>
+                <circle cx="300" cy="178" r="18" fill="#fffaf0"/>
+                <circle cx="300" cy="178" r="12.500" fill="url(#story-g-glass)"/>
+                <circle class="story-grime" cx="300" cy="178" r="12.500" fill="#a4aa9b" opacity="0" clip-path="url(#story-c-grime)"/>
+                <path d="M300 165.500v25M287.500 178h25" stroke="#fffaf0" stroke-width="2.600"/>
+
+                <rect x="146" y="218" width="308" height="216" rx="5" fill="#fffaf0"/>
+                <rect x="146" y="218" width="308" height="8" fill="#0b3d1e" opacity=".1"/>
+
+                <!-- Room -->
+                <rect x="160" y="232" width="280" height="190" rx="3" fill="#e4f2e7"/>
+                <rect x="160" y="338" width="280" height="36" fill="#d8ebdc"/>
+                <rect x="160" y="336" width="280" height="3" fill="#fffaf0"/>
+                <rect x="160" y="374" width="280" height="48" fill="#86c598"/>
+                <g clip-path="url(#story-c-room)" fill="#a8dbb5">
+                  <path d="M168 374h20l-12 48h-20zM208 374h20l-12 48h-20zM248 374h20l-12 48h-20zM288 374h20l-12 48h-20zM328 374h20l-12 48h-20zM368 374h20l-12 48h-20zM408 374h20l-12 48h-20zM448 374h20l-12 48h-20z"/>
+                </g>
+                <rect x="160" y="371" width="280" height="4" fill="#fffaf0"/>
+
+                <!-- Windows -->
+                <rect x="174" y="242" width="78" height="92" rx="6" fill="#fff"/>
+                <rect x="180" y="248" width="66" height="80" rx="3" fill="url(#story-g-glass)"/>
+                <g clip-path="url(#story-c-w1)" fill="#fff" opacity=".7"><path d="M206 244h12l-26 88h-12zM224 244h5l-26 88h-5z"/></g>
+                <rect x="348" y="242" width="78" height="92" rx="6" fill="#fff"/>
+                <rect x="354" y="248" width="66" height="80" rx="3" fill="url(#story-g-glass)"/>
+                <g clip-path="url(#story-c-w2)" fill="#fff" opacity=".7"><path d="M380 244h12l-26 88h-12zM398 244h5l-26 88h-5z"/></g>
+
+                <g class="story-grime" opacity="0" clip-path="url(#story-c-grime)">
+                  <rect x="180" y="248" width="66" height="80" rx="3" fill="#a4aa9b"/>
+                  <rect x="354" y="248" width="66" height="80" rx="3" fill="#a4aa9b"/>
+                  <g fill="none" stroke="#c0c5b7" stroke-width="6" stroke-linecap="round" opacity=".75">
+                    <path d="M190 264q12-8 24 1M208 304q14 7 28-3M364 268q16 9 30-2M372 308q10-7 22 0"/>
+                  </g>
+                  <g fill="#8a907f" opacity=".55">
+                    <ellipse cx="228" cy="272" rx="9" ry="6"/><ellipse cx="196" cy="312" rx="7" ry="5"/><ellipse cx="404" cy="288" rx="9" ry="6"/><ellipse cx="366" cy="318" rx="6" ry="4"/>
+                  </g>
+                  <rect x="160" y="374" width="280" height="48" fill="#9fa590"/>
+                  <g fill="#858a72" opacity=".7">
+                    <ellipse cx="212" cy="400" rx="20" ry="6"/><ellipse cx="334" cy="409" rx="26" ry="6"/><ellipse cx="398" cy="390" rx="11" ry="4"/><ellipse cx="270" cy="388" rx="9" ry="3"/>
+                  </g>
+                </g>
+
+                <path d="M213 248v80M180 288h66M387 248v80M354 288h66" stroke="#fff" stroke-width="3.400"/>
+                <rect x="169" y="332" width="88" height="7" rx="3" fill="#fff"/><rect x="171" y="339" width="84" height="2" fill="#0b3d1e" opacity=".08"/>
+                <rect x="343" y="332" width="88" height="7" rx="3" fill="#fff"/><rect x="345" y="339" width="84" height="2" fill="#0b3d1e" opacity=".08"/>
+
+                <g class="story-beam" clip-path="url(#story-c-room)">
+                  <path d="M180 340h66l52 82h-96z" fill="url(#story-g-beam)"/>
+                  <path d="M354 340h66l30 82h-74z" fill="url(#story-g-beam)"/>
+                </g>
+
+                <!-- Picture, sofa, plant -->
+                <rect x="279" y="250" width="42" height="50" rx="4" fill="#fff"/>
+                <rect x="284" y="255" width="32" height="40" rx="2" fill="#f7edd0"/>
+                <use href="#story-star" transform="translate(300 275) scale(1.05)" fill="#c9a14a"/>
+
+                <rect x="252" y="378" width="5" height="9" rx="2" fill="#0b3d1e"/><rect x="343" y="378" width="5" height="9" rx="2" fill="#0b3d1e"/>
+                <rect x="246" y="318" width="108" height="48" rx="15" fill="#1a7a3c"/>
+                <rect x="233" y="338" width="20" height="44" rx="10" fill="#17703a"/><rect x="347" y="338" width="20" height="44" rx="10" fill="#17703a"/>
+                <rect x="244" y="350" width="112" height="31" rx="9" fill="#27964f"/>
+                <path d="M300 352v27" stroke="#1a7a3c" stroke-width="2" stroke-linecap="round"/>
+                <rect x="262" y="330" width="27" height="23" rx="7" fill="#ecd28a" transform="rotate(-8 275 342)"/>
+                <rect x="312" y="331" width="26" height="22" rx="7" fill="#fffaf0" transform="rotate(7 325 342)"/>
+
+                <path d="M413 358c-15-12-19-30-13-44 11 10 15 27 13 44z" fill="#2f8f52"/>
+                <path d="M413 358c13-13 17-29 12-42-10 9-14 25-12 42z" fill="#1a7a3c"/>
+                <path d="M413 358c-2-18 0-34 2-46 5 12 4 30-2 46z" fill="#49a86a"/>
+                <path d="M400 356h26l-4 23h-18z" fill="#c9a14a"/><rect x="398" y="353" width="30" height="6" rx="3" fill="#d8b461"/>
+
+                <rect x="138" y="430" width="324" height="11" rx="4" fill="#e6dcc3"/>
+                <circle cx="126" cy="424" r="21" fill="#4fa868"/><circle cx="150" cy="431" r="15" fill="#2f8f52"/><circle cx="108" cy="434" r="12" fill="#2f8f52"/>
+                <circle cx="474" cy="424" r="21" fill="#4fa868"/><circle cx="450" cy="432" r="14" fill="#2f8f52"/><circle cx="492" cy="434" r="12" fill="#2f8f52"/>
+
+                <!-- Dust and dullness, wiped away by the sweep -->
+                <g class="story-grime" opacity="0" clip-path="url(#story-c-grime)">
+                  <g fill="#5f6a61" opacity=".4">
+                    <path d="M300 103 491 227H109z"/>
+                    <rect x="362" y="126" width="44" height="78"/>
+                  </g>
+                  <rect x="138" y="218" width="324" height="223" fill="#667067" opacity=".33"/>
+                  <g fill="#667067" opacity=".45">
+                    <circle cx="126" cy="424" r="21"/><circle cx="108" cy="434" r="12"/><circle cx="474" cy="424" r="21"/><circle cx="492" cy="434" r="12"/>
+                  </g>
+                  <g fill="#0b3d1e" opacity=".22"><ellipse cx="236" cy="192" rx="18" ry="5"/><ellipse cx="372" cy="206" rx="22" ry="5"/><ellipse cx="170" cy="216" rx="12" ry="4"/></g>
+                  <g fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".85">
+                    <path d="M160 232l40 5M160 232l31 26M160 232l8 40M180 234.500q-1 12-13 17M194 236q-3 20-25 28"/>
+                    <path d="M440 232l-38 5M440 232l-30 24M440 232l-7 38M421 234.500q1 11 12 16"/>
+                  </g>
+                  <g fill="#fff" opacity=".6">
+                    <circle cx="222" cy="352" r="2.200"/><circle cx="268" cy="308" r="1.800"/><circle cx="334" cy="304" r="2.400"/><circle cx="384" cy="350" r="1.800"/>
+                    <circle cx="300" cy="240" r="2"/><circle cx="204" cy="362" r="1.600"/><circle cx="436" cy="300" r="2"/><circle cx="264" cy="244" r="1.500"/><circle cx="340" cy="262" r="1.700"/>
+                  </g>
+                  <g fill="#c6cbbf">
+                    <circle cx="180" cy="415" r="5"/><circle cx="187" cy="417" r="4"/><circle cx="174" cy="418" r="3.500"/>
+                    <circle cx="424" cy="414" r="4.500"/><circle cx="430" cy="417" r="3.500"/>
+                  </g>
+                </g>
+
+                <g clip-path="url(#story-c-w1)"><path class="story-glint" d="M176 240h18l-28 96h-18z" fill="#fff" opacity="0"/></g>
+                <g clip-path="url(#story-c-w2)"><path class="story-glint" d="M350 240h18l-28 96h-18z" fill="#fff" opacity="0"/></g>
+
+                <g class="story-sweep" opacity="0">
+                  <rect x="-40" y="92" width="80" height="356" fill="url(#story-g-sweep)"/>
+                  <rect x="-1.500" y="92" width="3" height="356" rx="1.500" fill="#fff"/>
+                  <use href="#story-star" transform="translate(0 150) scale(1.1)" fill="#fff"/>
+                  <use href="#story-star" transform="translate(9 286) scale(.8)" fill="#fff"/>
+                  <use href="#story-star" transform="translate(-7 392) scale(.95)" fill="#fff"/>
+                </g>
+
+                <g class="story-sparks">
+                  <g transform="translate(120 168) scale(1.9)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#c9a14a"/></g></g>
+                  <g transform="translate(248 172) scale(.9)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#fff"/></g></g>
+                  <g transform="translate(236 258) scale(1)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#fff"/></g></g>
+                  <g transform="translate(410 262) scale(.8)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#fff"/></g></g>
+                  <g transform="translate(506 300) scale(1.4)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#c9a14a"/></g></g>
+                  <g transform="translate(96 318) scale(1)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#d8b461"/></g></g>
+                  <g transform="translate(336 88) scale(1.1)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#c9a14a"/></g></g>
+                  <g transform="translate(206 396) scale(.75)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#fff"/></g></g>
+                  <g transform="translate(446 150) scale(.7)"><g class="story-spark"><use class="story-twinkle" href="#story-star" fill="#d8b461"/></g></g>
+                </g>
+              </g>
+
+              <!-- Stage 2: tools line up -->
+              <g transform="translate(166 502) scale(1.2)"><g class="story-tool" opacity="0">
+                <ellipse cx="0" cy="1" rx="24" ry="4" fill="#0b3d1e" opacity=".16"/>
+                <g transform="rotate(10)">
+                  <path d="M0 0v-46" stroke="#0b3d1e" stroke-width="5.500" stroke-linecap="round"/>
+                  <rect x="-4.500" y="-18" width="9" height="18" rx="4.500" fill="#c9a14a"/>
+                  <rect x="-21" y="-58" width="42" height="12" rx="5" fill="#1a7a3c"/>
+                  <rect x="-24" y="-63" width="48" height="6" rx="3" fill="#0b3d1e"/>
+                </g>
+              </g></g>
+              <g transform="translate(250 502) scale(1.2)"><g class="story-tool" opacity="0">
+                <ellipse cx="0" cy="1" rx="26" ry="4" fill="#0b3d1e" opacity=".16"/>
+                <path d="M4-44 15-72" stroke="#0b3d1e" stroke-width="4.500" stroke-linecap="round"/>
+                <path d="M10-74h12" stroke="#0b3d1e" stroke-width="5.500" stroke-linecap="round"/>
+                <rect x="-12" y="-50" width="24" height="40" rx="10" fill="#1a7a3c"/>
+                <rect x="-6" y="-42" width="12" height="18" rx="6" fill="#bfe0c8"/>
+                <rect x="-22" y="-13" width="44" height="13" rx="6" fill="#0b3d1e"/>
+                <circle cx="-13" cy="-2" r="3.500" fill="#c9a14a"/><circle cx="13" cy="-2" r="3.500" fill="#c9a14a"/>
+              </g></g>
+              <g transform="translate(334 502) scale(1.2)"><g class="story-tool" opacity="0">
+                <ellipse cx="0" cy="1" rx="26" ry="4" fill="#0b3d1e" opacity=".16"/>
+                <path d="M-6-38-16-68" stroke="#0b3d1e" stroke-width="4.500" stroke-linecap="round"/>
+                <path d="M-22-69h12" stroke="#0b3d1e" stroke-width="5.500" stroke-linecap="round"/>
+                <rect x="-15" y="-42" width="30" height="32" rx="9" fill="#e3c26a"/>
+                <rect x="-9" y="-30" width="18" height="14" rx="5" fill="#fffaf0" opacity=".8"/>
+                <rect x="-22" y="-13" width="44" height="13" rx="6" fill="#0b3d1e"/>
+                <g fill="#fff"><circle cx="24" cy="-22" r="5"/><circle cx="31" cy="-35" r="6.500"/><circle cx="25" cy="-50" r="8"/></g>
+              </g></g>
+
+              <!-- Stage 1: phone and quote request -->
+              <g transform="translate(22 296)"><g class="story-phone" opacity="0">
+                <g transform="rotate(-6 50 90)">
+                  <rect x="5" y="9" width="100" height="180" rx="19" fill="#0b3d1e" opacity=".16"/>
+                  <rect width="100" height="180" rx="19" fill="#0b3d1e"/>
+                  <rect x="6" y="6" width="88" height="168" rx="14" fill="#fbfdf9"/>
+                  <rect x="38" y="12" width="24" height="5" rx="2.500" fill="#0b3d1e"/>
+                  <g class="story-form">
+                    <text x="15" y="41" font-size="11.500" font-weight="600" fill="#0b3d1e">Free quote</text>
+                    <rect x="14" y="50" width="72" height="16" rx="5" fill="#eef7f0" stroke="#d6e6da"/>
+                    <rect x="14" y="71" width="72" height="16" rx="5" fill="#eef7f0" stroke="#d6e6da"/>
+                    <rect x="14" y="92" width="72" height="32" rx="5" fill="#eef7f0" stroke="#d6e6da"/>
+                    <g transform="translate(20 56)"><rect class="story-type" width="38" height="4" rx="2" fill="#4b6455"/></g>
+                    <g transform="translate(20 77)"><rect class="story-type" width="52" height="4" rx="2" fill="#4b6455"/></g>
+                    <g transform="translate(20 99)"><rect class="story-type" width="58" height="4" rx="2" fill="#4b6455"/></g>
+                    <g transform="translate(20 108)"><rect class="story-type" width="40" height="4" rx="2" fill="#4b6455"/></g>
+                    <g transform="translate(50 143)"><g class="story-send">
+                      <rect x="-36" y="-12" width="72" height="24" rx="12" fill="#0b3d1e"/>
+                      <text x="0" y="4" text-anchor="middle" font-size="10.500" font-weight="600" fill="#fff">Send</text>
+                    </g></g>
+                  </g>
+                  <g transform="translate(50 84)"><g class="story-sent" opacity="0">
+                    <circle r="25" fill="#1a7a3c"/>
+                    <path d="M-11 1l7 7.500L11-7" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="0" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#0b3d1e">Sent</text>
+                  </g></g>
+                </g>
+              </g></g>
+              <path class="story-trail" d="M82 424Q230 20 500 268" pathLength="1" fill="none" stroke="#c9a14a" stroke-width="2.600" stroke-linecap="round" stroke-dasharray=".3 2" opacity="0"/>
+              <g class="story-env" opacity="0">
+                <rect x="-24" y="-16" width="48" height="32" rx="6" fill="#0b3d1e" opacity=".14" transform="translate(3 5)"/>
+                <rect x="-24" y="-16" width="48" height="32" rx="6" fill="#fff" stroke="#0b3d1e" stroke-width="2.400"/>
+                <path d="M-22-13 0 4l22-17" fill="none" stroke="#0b3d1e" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>
+                <use href="#story-star" transform="translate(27 -17) scale(.75)" fill="#c9a14a"/>
+              </g>
+
+              <!-- Stage 2: the plan -->
+              <g transform="translate(502 322)"><g class="story-board" opacity="0">
+                <rect x="-80" y="-98" width="170" height="212" rx="15" fill="#0b3d1e" opacity=".15"/>
+                <rect x="-85" y="-104" width="170" height="212" rx="15" fill="url(#story-g-board)"/>
+                <rect x="-75" y="-90" width="150" height="188" rx="8" fill="#fffdf8"/>
+                <rect x="-28" y="-116" width="56" height="26" rx="9" fill="#0b3d1e"/>
+                <circle cx="0" cy="-105" r="4.500" fill="#d8b461"/>
+                <text x="-58" y="-56" font-size="15.500" font-weight="600" fill="#0b3d1e">Your plan</text>
+                <rect x="-58" y="-48" width="30" height="3" rx="1.500" fill="#c9a14a"/>
+                <use href="#story-star" transform="translate(52 -62) scale(.8)" fill="#c9a14a"/>
+                <g class="story-row">
+                  <rect x="-58" y="-31" width="22" height="22" rx="6.500" fill="#fff" stroke="#1a7a3c" stroke-width="2.200"/>
+                  <rect class="story-box" x="-58" y="-31" width="22" height="22" rx="6.500" fill="#1a7a3c" stroke="#1a7a3c" stroke-width="2.200"/>
+                  <path class="story-tick" d="M-52.500-19.500l4.300 4.500 7.700-9" pathLength="1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/>
+                  <text x="-27" y="-15" font-size="12.800" font-weight="500" fill="#0b3d1e">Window Wash</text>
+                </g>
+                <g class="story-row">
+                  <rect x="-58" y="9" width="22" height="22" rx="6.500" fill="#fff" stroke="#1a7a3c" stroke-width="2.200"/>
+                  <rect class="story-box" x="-58" y="9" width="22" height="22" rx="6.500" fill="#1a7a3c" stroke="#1a7a3c" stroke-width="2.200"/>
+                  <path class="story-tick" d="M-52.500 20.500l4.300 4.500 7.700-9" pathLength="1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/>
+                  <text x="-27" y="25" font-size="12.800" font-weight="500" fill="#0b3d1e">Vacuum</text>
+                </g>
+                <g class="story-row">
+                  <rect x="-58" y="49" width="22" height="22" rx="6.500" fill="#fff" stroke="#1a7a3c" stroke-width="2.200"/>
+                  <rect class="story-box" x="-58" y="49" width="22" height="22" rx="6.500" fill="#1a7a3c" stroke="#1a7a3c" stroke-width="2.200"/>
+                  <path class="story-tick" d="M-52.500 60.500l4.300 4.500 7.700-9" pathLength="1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/>
+                  <text x="-27" y="65" font-size="12.800" font-weight="500" fill="#0b3d1e">Carpet Steam</text>
+                </g>
+              </g></g>
+            </svg>
+          </div>
+          <figcaption class="story-note">Illustration, not a photo.</figcaption>
+        </figure>
+
+        <div class="story-rail" data-story-rail>
+          <span class="story-line" aria-hidden="true"><span class="story-line-fill" data-story-fill></span></span>
+          <span class="story-end" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="24" height="24"><path d="M0-10C1.4-3.6 3.6-1.4 10 0 3.6 1.4 1.4 3.6 0 10-1.4 3.6-3.6 1.4-10 0-3.6-1.4-1.4-3.6 0-10Z" fill="currentColor"/></svg></span>
+          <ol class="story-steps">
+            <li class="story-step" data-story-step>
+              <span class="story-badge" aria-hidden="true"><span>1</span></span>
+              <div class="story-copy">
+                <h3>Request a free quote</h3>
+                <p>Tell us about your home or office and what you need using the form below.</p>
+              </div>
+            </li>
+            <li class="story-step" data-story-step>
+              <span class="story-badge" aria-hidden="true"><span>2</span></span>
+              <div class="story-copy">
+                <h3>We tailor the plan</h3>
+                <p>We go over your needs and preferences with you and shape the cleaning around your space.</p>
+              </div>
+            </li>
+            <li class="story-step" data-story-step>
+              <span class="story-badge" aria-hidden="true"><span>3</span></span>
+              <div class="story-copy">
+                <h3>Enjoy the glow</h3>
+                <p>We arrive, clean, and stay in touch with you until the job is done.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+
+      <p class="story-cta"><a class="btn primary" href="#quote">Get a Free Quote</a></p>
     </div>
   </section>
 
@@ -1076,14 +1395,17 @@
   });
 
   // Scroll reveal
-  const revealEls = document.querySelectorAll('.section-head, .card, .steps li, .faq details, .band .wrap, form.quote, .info');
+  const revealEls = document.querySelectorAll('.section-head, .card, .faq details, .band .wrap, form.quote, .info');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     revealEls.forEach(el => { el.classList.add('reveal'); io.observe(el); });
 
     // Mobile quote bar: show after the hero, hide while the form is on screen
     const bar = document.getElementById('quote-bar'), seen = { hero: true, form: false };
-    const upd = () => bar.classList.toggle('show', !seen.hero && !seen.form);
+    const near = new Set();   // quote buttons in the page that are on screen right now: no need for a second one
+    const upd = () => bar.classList.toggle('show', !seen.hero && !seen.form && near.size === 0);
+    const io3 = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); }); upd(); }, { rootMargin: '-60px 0px -76px 0px' });
+    document.querySelectorAll('main a.btn[href="#quote"]').forEach(a => { if (!a.closest('.hero') && !a.closest('#contact')) io3.observe(a); });
     const io2 = new IntersectionObserver(es => { es.forEach(e => { seen[e.target.dataset.zone] = e.isIntersecting; }); upd(); });
     const hero = document.querySelector('.hero'), contact = document.getElementById('contact');
     hero.dataset.zone = 'hero'; contact.dataset.zone = 'form';
@@ -1093,6 +1415,9 @@
 <script src="clips.js" defer onerror="var c=document.getElementById('clips');if(c)c.classList.add('clips-failed')"></script>
 <script src="compare.js" defer></script>
 <script src="planner.js" defer></script>
+<script src="wipe.js" defer></script>
 <script src="growth.js" defer></script>
+<script src="story.js" defer></script>
+<script src="finish.js" defer></script>
 </body>
 </html>

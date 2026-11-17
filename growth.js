@@ -403,14 +403,17 @@
 
     if (reduced()) return;                        // sparkles stay as a static decoration
 
+    // The whole card floats (not just the image), so the glass overlay that wipe.js adds to it moves with it.
     var art = hero.querySelector('.hero-art');
-    var img = art && art.querySelector('img');
-    if (img) img.classList.add('growth-float');
+    if (art) art.classList.add('growth-float');
 
     // One-time staggered entrance, only when the page opens at the top and the script ran promptly.
     var early = !window.performance || !performance.now || performance.now() < 4000;
     var scrolled = (window.pageYOffset || root.scrollTop || 0) > 40;
-    if (early && !scrolled) {
+    // When wipe.js is playing its wipe-clean opening it owns the hero entrance (it marks the hero
+    // with data-wipe="intro"), so this simpler entrance stays out of its way.
+    var wiping = hero.getAttribute('data-wipe') === 'intro';
+    if (early && !scrolled && !wiping) {
       var parts = [
         hero.querySelector('.eyebrow'), hero.querySelector('h1'),
         hero.querySelector('.lead'), hero.querySelector('.cta'), art

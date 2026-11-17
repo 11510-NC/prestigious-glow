@@ -23,7 +23,7 @@
 
 /* The reel row */
 .clips-row {
-  list-style: none; margin: 0 -20px; padding: 6px 20px 24px;
+  list-style: none; margin: 0 -20px; padding: 6px 20px 34px;
   display: flex; gap: 18px;
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory; scroll-padding: 0 20px;
@@ -40,11 +40,13 @@
   width: min(72vw, 280px); aspect-ratio: 9 / 16;
   border-radius: var(--radius, 18px); overflow: hidden; isolation: isolate;
   background: linear-gradient(160deg, #1a7a3c 0%, #0b3d1e 100%);
-  box-shadow: 0 16px 34px rgba(11, 61, 30, .18), 0 0 0 1px rgba(11, 61, 30, .08);
+  box-shadow: 0 14px 26px -12px rgba(11, 61, 30, .34), 0 0 0 1px rgba(11, 61, 30, .08);   /* stays inside the row's padding: the row clips */
   scroll-snap-align: start;
   color: #fff;
 }
 @supports not (aspect-ratio: 1) { .clips-card { height: calc(min(72vw, 280px) * 16 / 9); } }
+/* Wide screens: all four fit the column exactly, nothing is cut off at the edge */
+@media (min-width: 1160px) { @supports (aspect-ratio: 1) { .clips-card { width: calc((100% - 54px) / 4); } } }
 
 .clips-stage { position: absolute; inset: 0; z-index: 0; }
 .clips-ready .clips-stage { cursor: pointer; }
