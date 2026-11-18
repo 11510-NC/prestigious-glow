@@ -31,13 +31,13 @@
   var badges = [];
   var clockTimer = 0;
 
-  // ---- Days the business is closed although it is a weekday ----
+  // ---- Days the business is closed although it would normally be open ----
   // Add public holidays and other closed days here as 'YYYY-MM-DD' (Charlotte dates),
   // for example '2026-12-25'. On these days the badge says Closed instead of Open now.
   var CLOSED_DATES = [];
   // ---------------------------------------------------------------
 
-  // Business hours: Monday to Friday, 9:00 am to 5:00 pm, in Charlotte time.
+  // Business hours: every day, 9:00 am to 5:00 pm, in Charlotte time.
   var OPEN_MIN = 9 * 60, CLOSE_MIN = 17 * 60;
   var DAY_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -68,7 +68,7 @@
 
   function ymd(y, mo, d) { return y + '-' + pad(mo) + '-' + pad(d); }
   function isOpenDay(dow, key) {
-    return dow >= 1 && dow <= 5 && !(Array.isArray(CLOSED_DATES) && CLOSED_DATES.indexOf(key) !== -1);
+    return dow >= 0 && dow <= 6 && !(Array.isArray(CLOSED_DATES) && CLOSED_DATES.indexOf(key) !== -1);
   }
   // The next day the business opens after the Charlotte date in t, looking up to two weeks ahead.
   function nextOpenDay(t) {
