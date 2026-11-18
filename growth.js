@@ -37,8 +37,13 @@
   var CLOSED_DATES = [];
   // ---------------------------------------------------------------
 
-  // Business hours: every day, 9:00 am to 5:00 pm, in Charlotte time.
-  var OPEN_MIN = 9 * 60, CLOSE_MIN = 17 * 60;
+  // Business hours in Charlotte time, as [open, close] minutes after midnight, Sunday first.
+  // null means closed that day. Monday to Friday 9:00 am to 5:00 pm, Saturday 10:00 am to 4:00 pm.
+  var HOURS = [null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [600, 960]];
+  function clock(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' am' : ' pm');
+  }
   var DAY_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var bizFormat = null;
@@ -68,7 +73,7 @@
 
   function ymd(y, mo, d) { return y + '-' + pad(mo) + '-' + pad(d); }
   function isOpenDay(dow, key) {
-    return dow >= 0 && dow <= 6 && !(Array.isArray(CLOSED_DATES) && CLOSED_DATES.indexOf(key) !== -1);
+    return !!HOURS[dow] && !(Array.isArray(CLOSED_DATES) && CLOSED_DATES.indexOf(key) !== -1);
   }
   // The next day the business opens after the Charlotte date in t, looking up to two weeks ahead.
   function nextOpenDay(t) {
@@ -85,17 +90,19 @@
     var t = businessNow(now);
     if (!t) return null;
     var openToday = isOpenDay(t.day, ymd(t.y, t.mo, t.d));
-    if (openToday && t.mins >= OPEN_MIN && t.mins < CLOSE_MIN) {
-      return { open: true, state: 'Open now', detail: ', until 5:00 pm' };
+    var hrs = HOURS[t.day];
+    if (openToday && t.mins >= hrs[0] && t.mins < hrs[1]) {
+      return { open: true, state: 'Open now', detail: ', until ' + clock(hrs[1]) };
     }
-    var when = '';
-    if (openToday && t.mins < OPEN_MIN) when = 'today';
+    var when = '', at = 0;
+    if (openToday && t.mins < hrs[0]) { when = 'today'; at = hrs[0]; }
     else {
       var n = nextOpenDay(t);
+      if (n) at = HOURS[n.dow][0];
       if (n && n.offset === 1) when = 'tomorrow';
       else if (n && n.offset < 7) when = DAY_NAMES[n.dow];
     }
-    return { open: false, state: 'Closed', detail: when ? ', opens ' + when + ' 9:00 am' : '' };
+    return { open: false, state: 'Closed', detail: when ? ', opens ' + when + ' ' + clock(at) : '' };
   }
 
   function renderBadges(now) {
