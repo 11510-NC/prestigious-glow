@@ -61,6 +61,8 @@ export async function signIn(email, password) {
 export async function signOut() {
   const t = session?.access_token;
   keep(null);
+  // Customers' homes don't stay in this browser.
+  pictures.forEach((p) => p.then((u) => u && URL.revokeObjectURL(u), () => {})); pictures.clear();
   Object.assign(state, { me: null, expired: false, demo: false, team: [], requests: [], clients: [], jobs: [], crewJobs: [], messages: [], marks: {}, readBy: {}, reviews: [], settings: null });
   if (t) send('POST', 'auth/v1/logout?scope=local', {}, { token: t }).catch(() => {});
   await loadPublic();
@@ -94,9 +96,10 @@ export async function load() {
   if (!isManager()) { state.crewJobs = await rpc('crew_jobs'); return; }
   [state.requests, state.clients, state.jobs, state.reviews, state.settings] = await Promise.all([all('quote_requests', 'created_at.desc'), all('clients', 'name.asc'),
     all('jobs', 'date.asc'), all('reviews', 'created_at.desc'), rpc('my_settings')]);
+  state.news = await rpc('current_news').catch(() => state.news);
 }
 
-const LIST = { quote_requests: 'requests', clients: 'clients', jobs: 'jobs', reviews: 'reviews' };
+const LIST = { announcements: 'news', quote_requests: 'requests', clients: 'clients', jobs: 'jobs', reviews: 'reviews' };
 /// Only the given fields, so a change made on a phone meanwhile isn't undone.
 export async function patch(table, id, fields) {
   if (!state.demo) await send('PATCH', `rest/v1/${table}?id=eq.${id}`, fields, { headers: { Prefer: 'return=minimal' } });
@@ -146,9 +149,48 @@ export async function markRead(peer) {
   state.marks[peer] = new Date().toISOString();
   if (!state.demo) await rpc('mark_read', { peer }).catch(() => {});
 }
+const pictures = new Map();
+/// An address for an <img>; each picture is fetched once.
 export async function photo(bucket, folder, name) {
-  if (state.demo) return null;
-  return URL.createObjectURL(await send('GET', `storage/v1/object/authenticated/${bucket}/${folder}/${name}.jpg`));
+  if (!pictures.has(name)) {
+    if (state.demo) return null;
+    const p = send('GET', `storage/v1/object/authenticated/${bucket}/${folder}/${name}.jpg`).then((b) => URL.createObjectURL(b));
+    pictures.set(name, p); p.catch(() => pictures.delete(name));
+  }
+  return pictures.get(name);
+}
+// The lists may have been loaded again while a photo was on its way, so the visit is looked up by its id each time.
+const onVisit = (id, change) => [...state.jobs, ...state.crewJobs].filter((j) => j.id === id).forEach((j) => { j.photos = change(j.photos || []); });
+/// The visit's own list changes through a function on the server, so nobody's save drops a photo another person just added.
+export async function addVisitPhoto(job, kind, jpeg) {
+  const name = `${kind}-${uuid()}`;
+  if (!state.demo) {
+    await send('POST', `storage/v1/object/visit-photos/${job}/${name}.jpg`, jpeg, { raw: true });
+    await rpc('set_visit_photo', { job, photo: name, keep: true });
+  }
+  pictures.set(name, Promise.resolve(URL.createObjectURL(jpeg)));
+  onVisit(job, (l) => (l.includes(name) ? l : [...l, name]));
+}
+export async function removeVisitPhoto(job, name) {
+  if (!state.demo) {
+    await rpc('set_visit_photo', { job, photo: name, keep: false });
+    await send('DELETE', `storage/v1/object/visit-photos/${job}/${name}.jpg`).catch(() => {});
+  }
+  pictures.delete(name); onVisit(job, (l) => l.filter((n) => n !== name));
+}
+
+// MARK: sign-ins and announcements (owner and IT / admin; the server checks again)
+export async function manageTeam(action, member, password) {
+  if (!state.demo) { await send('POST', 'functions/v1/manage-team', { action, member, password }); await load(); return; }
+  if (action === 'add') state.team.push({ ...member, id: uuid() });
+  else if (action === 'remove') { state.team = state.team.filter((m) => m.id !== member.id); state.jobs.filter((j) => j.status === 'scheduled').forEach((j) => { j.crew = j.crew.filter((x) => x !== member.id); }); }
+  else Object.assign(state.team.find((m) => m.id === member.id), { name: member.name }, password ? { wants_reset: false } : {});
+}
+export async function postNews(title, body) {
+  const n = { id: uuid(), title, body };
+  if (state.demo) { state.news.unshift({ ...n, created_at: new Date().toISOString(), author: state.me.name }); return; }
+  await send('POST', 'rest/v1/announcements', n, { headers: { Prefer: 'return=minimal' } });
+  state.news = await rpc('current_news').catch(() => [{ ...n, created_at: new Date().toISOString() }, ...state.news]);
 }
 
 // MARK: notifications in this browser
@@ -181,7 +223,7 @@ export const notifying = (kind) => localStorage.getItem('glow.push.' + kind) ===
 const JOB = { status: 'scheduled', repeats: 'One time', add_ons: [], deposit: null, amount_paid: null, paid: false, notes: '', crew: [], crew_notes: '', photos: [], services: [], price: null };
 export function startDemo(role = 'owner') {
   const at = (d, h, m = 0) => { const x = new Date(); x.setHours(h, m, 0, 0); x.setDate(x.getDate() + d); return x.toISOString(); };
-  const team = [{ id: 'o', name: 'Owner', role: 'owner', email: '' }, { id: 'm', name: 'Maya Cole', role: 'crew', email: 'maya@example.com' }, { id: 't', name: 'Theo Grant', role: 'crew', email: 'theo@example.com' }, { id: 's', name: 'Sam Reyes', role: 'admin', email: 'sam@example.com' }];
+  const team = [{ id: 'o', name: 'Owner', role: 'owner', email: '' }, { id: 'm', name: 'Maya Cole', role: 'crew', email: 'maya@example.com' }, { id: 't', name: 'Theo Grant', role: 'crew', email: 'theo@example.com', wants_reset: true }, { id: 's', name: 'Sam Reyes', role: 'admin', email: 'sam@example.com' }];
   const clients = [['ana', 'Ana Rivera', '(555) 010-2231', 'ana@example.com', '1420 Sample Ave, Charlotte, NC 28203'], ['jo', 'Joanne Park', '(555) 010-7782', 'jo@example.com', '301 Demo Ln, Matthews, NC 28105'], ['mark', 'Marcus Bell', '(555) 010-4410', 'marcus@example.com', '88 Example St, Charlotte, NC 28202']]
     .map(([id, name, phone, email, address]) => ({ id, name, phone, email, address, notes: '' }));
   const jobs = [{ id: 'j1', invoice_no: 1001, client_id: 'mark', date: at(-7, 14), services: ['Office Package'], price: 32000, repeats: 'Weekly', status: 'done', amount_paid: 32000, paid: true, crew: ['m', 't'] },

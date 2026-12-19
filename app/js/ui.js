@@ -18,12 +18,16 @@ export function cents(s) { s = s.trim().replace(/[$,]/g, ''); if (!s) return nul
 export const time = (d) => new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 export const dayName = (d) => new Date(d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 export const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
-export function toast(text, bad) { const t = h(bad ? 'div.toast.bad' : 'div.toast', { role: 'status' }, text); document.body.append(t); setTimeout(() => t.remove(), 4200); }
+export function toast(text, bad) { const t = h(bad ? 'div.toast.bad' : 'div.toast', { role: 'status' }, text); document.body.append(t);
+  // An open sheet covers the page, so the message goes on top of it.
+  if (document.querySelector('dialog[open]') && t.showPopover) { t.popover = 'manual'; t.showPopover(); }
+  setTimeout(() => t.remove(), 4200); }
 /// Runs it with the button off, and says what went wrong.
 export const run = (fn) => async (e) => {
   const b = e?.currentTarget; if (b) b.disabled = true;
   try { await fn(e); } catch (x) { toast(x.message, true); } finally { if (b) b.disabled = false; }
 };
+export const isEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
 export const field = (label, input) => h('label.field', {}, h('span', {}, label), input);
 export function choose(options, value, onchange, props = {}) {
   return h('select', { ...props, onchange: (e) => onchange?.(e.target.value) }, options.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return h('option', { value: v, selected: v === value }, t); }));

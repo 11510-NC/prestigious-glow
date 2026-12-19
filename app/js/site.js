@@ -122,3 +122,66 @@ export const SERVICES = [
   "Cleaning for moving in or moving out."
  ]
 ];
+// From App/News.swift (NewsTemplate).
+export const NEWS = [
+ [
+  "Monthly offer",
+  "20% off this month",
+  "Get 20% off this month when you try our services. Ask for a free quote in the Prestigious Glow app."
+ ],
+ [
+  "Spring cleaning",
+  "Time for a spring clean",
+  "Start the season fresh with a deep cleaning, top to bottom. Ask for a free quote in the Prestigious Glow app."
+ ],
+ [
+  "Windows",
+  "Let the light back in",
+  "Window Wash takes the dust and streaks off your glass, at home or at the office. Ask for a free quote in the app."
+ ],
+ [
+  "Carpets",
+  "Fresh carpets, fresh start",
+  "Carpet Steam lifts stains and freshens up your carpets. Ask for a free quote in the Prestigious Glow app."
+ ],
+ [
+  "Moving",
+  "Moving in or out?",
+  "Leave the cleaning to us with a move-in or move-out cleaning. Ask for a free quote in the Prestigious Glow app."
+ ],
+ [
+  "Offices",
+  "A cleaner office in one visit",
+  "The Office Package covers window wash, vacuum, carpet steam and garbage disposal. Ask for a free quote in the app."
+ ],
+ [
+  "Before the holidays",
+  "Guests coming over?",
+  "Get the house ready for the holidays with a regular or deep cleaning. Ask for a free quote in the Prestigious Glow app."
+ ],
+ [
+  "Holiday thanks",
+  "Happy holidays!",
+  "Thank you for a great year. From all of us at Prestigious Glow Cleaning, happy holidays!"
+ ],
+ [
+  "New Year",
+  "Happy New Year!",
+  "Thank you for trusting us with your home or office. Here's to a sparkling year ahead!"
+ ],
+ [
+  "Weather notice",
+  "Weather update",
+  "Weather is moving in, so some visits may shift. We'll be in touch if your day changes."
+ ],
+ [
+  "Weather: no visits today",
+  "No visits today due to weather",
+  "Because of the weather, we're canceling all of today's visits for safety. We'll reach out to reschedule. Thank you for understanding!"
+ ],
+ [
+  "Closed for a day",
+  "We're closed on [day]",
+  "Prestigious Glow is closed on [day]. Send a quote request in the app any time and we'll get back to you when we're open again."
+ ]
+];
