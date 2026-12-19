@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://11510-nc.github.io/prestigious-glow/banner.png">
 <meta property="og:url" content="https://11510-nc.github.io/prestigious-glow/">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="app/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
@@ -273,6 +274,7 @@
 <link rel="stylesheet" href="wipe.css">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="finish.css">
+<link rel="stylesheet" href="live.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -293,7 +295,7 @@
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
 
-<div class="promo"><strong>Get 20% off</strong> this month when you try our services.</div>
+<div class="promo"><strong>Get 20% off</strong> this month when you try our services.<a class="team-login" data-team-login href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></svg><span>Team Login</span></a></div>
 
 <header class="site">
   <div class="wrap bar">
@@ -314,10 +316,12 @@
       <a href="#planner">Plan Your Clean</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a class="team-login" data-team-login href="app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></svg><span>Team Login</span></a>
       <a class="btn primary" href="#quote">Get a Free Quote</a>
     </nav>
   </div>
 </header>
+<button type="button" class="live-news" id="live-news" hidden><span>News</span><b></b><i aria-hidden="true">›</i></button>
 
 <main id="top" tabindex="-1">
 
@@ -1289,12 +1293,13 @@
     </div>
   </div>
 
-  <!-- Reviews: stays hidden until REVIEWS in growth.js has entries -->
-  <section id="growth-reviews" class="growth-reviews" data-growth-reviews aria-labelledby="growth-reviews-title" hidden>
+  <!-- Reviews: the ones the owner approved in the app (live.js) -->
+  <section id="growth-reviews" class="growth-reviews" data-growth-reviews aria-labelledby="growth-reviews-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Reviews</span>
-        <h2 id="growth-reviews-title">What our customers say</h2>
+        <h2 id="growth-reviews-title">How did we do?</h2>
+        <p id="live-reviews-empty">If we've cleaned for you, we'd love to hear about it.</p>
       </div>
       <div class="growth-reviews-view" data-growth-reviews-view role="region" aria-roledescription="carousel" aria-label="Customer reviews" tabindex="0">
         <ul class="growth-reviews-track" data-growth-reviews-track></ul>
@@ -1308,6 +1313,7 @@
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </button>
       </div>
+      <div class="live-reviews-foot"><button type="button" class="btn ghost" id="live-review">Leave a Review</button></div>
     </div>
   </section>
 
@@ -1385,6 +1391,10 @@
             </div>
           </div>
           <div class="field"><label for="f-msg">What are you looking for?</label><textarea id="f-msg" name="message" placeholder="Let us know the details, and we'll contact you with a quote."></textarea></div>
+          <div class="field" id="live-photos" hidden><label for="f-photos">Photos of the space (optional, up to 8)</label><input id="f-photos" type="file" accept="image/*" multiple><div id="live-thumbs"></div></div>
+          <div class="field"><label for="f-heard">How did you hear about us? (optional)</label>
+            <select id="f-heard" name="heard"><option value="">Choose</option><option>Instagram</option><option>Facebook</option><option>Google</option><option>Friend or family</option><option>Yard sign</option><option>Flyer</option><option>Returning customer</option><option>Other</option></select>
+          </div>
           <div class="form-trap" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
           <button class="btn primary" type="submit">Send</button>
           <p class="form-note" id="form-note" role="status" aria-live="polite">We'll contact you with a free quote before any work begins.</p>
@@ -1421,6 +1431,11 @@
               <tr data-day="0"><td>Sun</td><td>Closed</td></tr>
             </table>
           </div>
+          <div class="block live-offers" id="live-offers" hidden>
+            <h3>Offers &amp; updates</h3>
+            <p>A notification on this device when we have an offer or news. Nothing else.</p>
+            <button type="button" class="btn ghost">Turn On</button>
+          </div>
           <div class="growth-share-block">
             <p class="growth-share-note">Know someone who could use a hand with the cleaning?</p>
             <button type="button" class="growth-share" data-growth-share>
@@ -1448,6 +1463,7 @@
       <a href="#gallery">Our Posts</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a class="team-login" data-team-login href="app/"><span>Team Login</span></a>
       <a href="support.html">Help</a>
       <a href="privacy.html">Privacy</a>
     </nav>
@@ -1497,7 +1513,7 @@
   const HEARD = ['Instagram', 'Facebook', 'Google', 'Friend or family', 'Yard sign', 'Flyer'];   // what a printed code may fill in (?heard=Yard%20sign)
   const form = document.getElementById('quote'), note = document.getElementById('form-note'), sentBox = document.getElementById('quote-sent');
   const NOTE = note.textContent, button = form.querySelector('[type=submit]');
-  const heard = HEARD.find(h => h === new URLSearchParams(location.search).get('heard'));
+  form.elements.heard.value = HEARD.find(h => h === new URLSearchParams(location.search).get('heard')) || '';
   const newId = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
   let id = newId();   // the same one on a second try, so a request that did arrive isn't added twice
   const say = (text, bad) => { note.textContent = text; note.style.color = bad ? '#b3261e' : ''; };
@@ -1530,12 +1546,14 @@
     };
     if (same && !office && Number.isInteger(plan.bedrooms)) { row.bedrooms = plan.bedrooms; row.bathrooms = plan.bathrooms; }
     if (same && office && plan.size) row.office_size = plan.size;
-    if (heard) row.heard = heard;
+    if (d.heard) row.heard = d.heard;
 
     button.disabled = true; button.textContent = 'Sending…'; say(NOTE);
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 60000);
     let problem = '';
     try {
+      // Photos are added by live.js, and go first.
+      if (form.sendPhotos) row.photos = await form.sendPhotos(id);
       const res = await fetch(SERVER + '/rest/v1/quote_requests', { method: 'POST', signal: stop.signal,
         headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
       const why = res.ok ? {} : await res.json().catch(() => ({}));
@@ -1547,11 +1565,12 @@
     if (problem) {
       say(problem + ' You can try again, or ', true);
       const a = document.createElement('a'); a.href = emailLink(d); a.textContent = 'send it by email';
-      note.append(a, '.');
+      note.append(a, document.querySelector('#live-thumbs img') ? ' (add your photos to it).' : '.');
       return;
     }
     form.hidden = true; sentBox.hidden = false; sentBox.focus({ preventScroll: true });
     sentBox.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (form.photosSent) form.photosSent();
     form['message'].value = ''; delete form.dataset.plan; id = newId();
   });
   document.getElementById('quote-again').addEventListener('click', () => { sentBox.hidden = true; form.hidden = false; say(NOTE); form.elements.service.focus(); });
@@ -1589,9 +1608,10 @@
 <script src="compare.js" defer></script>
 <script src="planner.js?v=2" defer></script>
 <script src="wipe.js" defer></script>
-<script src="growth.js" defer></script>
+<script src="growth.js?v=2" defer></script>
 <script src="story.js" defer></script>
 <script src="gallery.js" defer></script>
 <script src="finish.js" defer></script>
+<script src="live.js" type="module"></script>
 </body>
 </html>

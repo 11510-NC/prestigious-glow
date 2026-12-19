@@ -1,0 +1,27 @@
+/* Team Login, news, reviews, photos and offers (live.js). */
+.promo { position: relative; }
+.team-login { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; font-weight: 600; }
+.team-login:hover { text-decoration: underline; }
+.team-login svg { width: 15px; height: 15px; flex: none; }
+.promo .team-login { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); min-height: 32px; }
+nav.links .team-login { display: none; }
+@media (max-width: 860px) { .promo .team-login { display: none; } nav.links .team-login { display: flex; } }
+.live-news { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: 0; padding: 10px 20px; background: #fbf4e4; color: var(--ink); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; }
+.live-news b { font-weight: 600; overflow-wrap: anywhere; } .live-news span { flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7a5a12; } .live-news i { flex: none; font-style: normal; color: #7a5a12; }
+.live-news:hover b { text-decoration: underline; }
+.growth-review-stars { color: #a87b1c; letter-spacing: 2px; margin-bottom: 10px; }
+.live-reviews-foot { display: flex; justify-content: center; margin-top: 30px; }
+.growth-reviews:has(#live-reviews-empty:not([hidden])) .growth-reviews-view, .growth-reviews:has(#live-reviews-empty:not([hidden])) .growth-reviews-nav { display: none; }
+.growth-reviews:has(#live-reviews-empty:not([hidden])) .live-reviews-foot { justify-content: flex-start; margin-top: 0; }
+#f-photos { padding: 10px; } #f-photos::file-selector-button { font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 8px 16px; margin-right: 12px; background: var(--sky-pale); color: var(--ink); cursor: pointer; }
+#live-thumbs { display: flex; flex-wrap: wrap; gap: 10px; } #live-thumbs:not(:empty) { margin-top: 10px; }
+.live-thumb { position: relative; } .live-thumb img { width: 76px; height: 76px; object-fit: cover; border-radius: 12px; } .live-thumb button { position: absolute; right: -6px; top: -6px; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; }
+.live-offers .btn { margin-top: 12px; }
+dialog.sheet { border: 0; border-radius: 22px; padding: 0 24px 26px; width: min(560px, 100vw - 24px); max-height: min(760px, 100dvh - 40px); color: var(--ink); background: #fff; }
+dialog.sheet[open] { display: flex; flex-direction: column; gap: 16px; } dialog.sheet::backdrop { background: rgba(6, 30, 15, .55); }
+dialog.sheet .sheetbar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; padding: 20px 0 10px; } dialog.sheet h2 { font-size: 1.4rem; }
+dialog.sheet .link { border: 0; background: none; font: inherit; font-weight: 600; color: var(--sky-deep); cursor: pointer; min-height: 44px; }
+dialog.sheet article { border-top: 1px solid var(--line); padding-top: 14px; } dialog.sheet article h3 { font-size: 1.1rem; } dialog.sheet article small { color: var(--ink-soft); } dialog.sheet article p { margin-top: 6px; color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+dialog.sheet label.field { margin: 0; } dialog.sheet label.field span { display: block; margin-bottom: 6px; } dialog.sheet .form-note { margin: 0; }
+.pick { display: flex; gap: 4px; } .pick button { border: 0; background: none; font-size: 2.1rem; line-height: 1; color: #a87b1c; cursor: pointer; min-width: 44px; min-height: 44px; padding: 0; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 99; max-width: 90vw; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: #fff; box-shadow: 0 10px 30px rgba(11, 61, 30, .3); } .toast.bad { background: #b3261e; }

@@ -8,7 +8,7 @@ let refreshing = null;
 export const state = { me: null, expired: false, demo: false, team: [], requests: [], clients: [], jobs: [], crewJobs: [], messages: [], marks: {}, readBy: {}, reviews: [], news: [], settings: null, look: JSON.parse(localStorage.getItem('glow.look') || 'null') };
 export const signedIn = () => !!session;
 export const isManager = () => state.me?.role === 'owner' || state.me?.role === 'admin';
-export const uuid = () => crypto.randomUUID();
+export const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
 
 function keep(s) { session = s; if (s) localStorage.setItem(SAVED, JSON.stringify(s)); else localStorage.removeItem(SAVED); }
 
@@ -46,12 +46,7 @@ export async function loadPublic() {
   if (news) state.news = news;
   if (reviews && !isManager()) state.reviews = reviews;
 }
-export async function sendRequest(r, photos) {
-  r = { id: uuid(), ...r, source: 'website', photos: photos.map(() => `request-${uuid()}`) };
-  if (state.demo) { state.requests.unshift({ ...r, created_at: new Date().toISOString(), status: 'new', quote: null, add_ons: [], photos: [] }); return; }
-  for (let i = 0; i < photos.length; i++) await send('POST', `storage/v1/object/request-photos/${r.id}/${r.photos[i]}.jpg`, photos[i], { auth: false, raw: true });
-  await send('POST', 'rest/v1/quote_requests', r, { auth: false, headers: { Prefer: 'return=minimal' } });
-}
+export const addRequestPhoto = (id, name, jpeg) => send('POST', `storage/v1/object/request-photos/${id}/${name}.jpg`, jpeg, { auth: false, raw: true });
 export async function sendReview(r) {
   if (state.demo) { state.reviews.unshift({ ...r, id: uuid(), status: 'pending', created_at: new Date().toISOString() }); return; }
   await send('POST', 'rest/v1/reviews', r, { auth: false, headers: { Prefer: 'return=minimal' } });
@@ -157,9 +152,15 @@ export async function photo(bucket, folder, name) {
 }
 
 // MARK: notifications in this browser
+/// The website one folder up uses this too, so the worker is found from this file, not from the page.
+async function worker() {
+  const reg = await navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)), w = reg.installing || reg.waiting;
+  if (!reg.active && w) await new Promise((ok, no) => w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); if (w.state === 'redundant') no(new Error("Notifications couldn't be set up. Please reload and try again.")); }));
+  return reg;
+}
 export async function notifications(kind, on) {
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) throw new Error("This browser can't show notifications. On an iPhone, add the app to the Home Screen first.");
-  const reg = await navigator.serviceWorker.ready;
+  const reg = await worker();
   if (!on) {
     const s = await reg.pushManager.getSubscription();
     if (s) await rpc('unregister_web', { p_endpoint: s.endpoint, p_kind: kind }, { auth: false });

@@ -20,7 +20,7 @@ export function signInPage(redraw) {
   if (state.expired) return passwordPage('Your password has to be changed before you go on.', redraw);
   const email = h('input', { type: 'email', autocomplete: 'username', value: localStorage.getItem('glow.remember') ? localStorage.getItem('glow.email') || '' : '' }), pass = h('input', { type: 'password', autocomplete: 'current-password' });
   const keep = h('input', { type: 'checkbox', checked: !!localStorage.getItem('glow.remember') });
-  return h('div.narrow', {}, h('h1', {}, 'Team sign-in'), h('p', {}, "For the Prestigious Glow team. Customers don't need an account."),
+  return h('div.narrow', {}, h('h1', {}, 'Team sign-in'), h('p', {}, "For the Prestigious Glow team. Customers don't need an account: ", h('a', { href: '../#quote' }, 'get a free quote'), '.'),
     h('form.card', { onsubmit: (e) => { e.preventDefault(); e.target.querySelector('.primary').click(); } }, field('Email', email), field('Password', pass), h('label.check', {}, keep, 'Remember my email'),
       h('button.primary', { type: 'button', onclick: run(async () => { if (keep.checked) localStorage.setItem('glow.remember', '1'); else localStorage.removeItem('glow.remember'); await db.signIn(email.value, pass.value); redraw(); }) }, 'Sign In'),
       h('button.link', { type: 'button', onclick: run(async () => {
@@ -54,6 +54,7 @@ export function page(sub, go, redraw) {
 function account(redraw) {
   const d = sheet('Account', h('button.ghost', { onclick: () => { d.close(); sheet('Change Password', passwordPage('', redraw)); } }, 'Change Password'),
     h('button.ghost', { onclick: run(async () => { if (state.demo) throw new Error('Sample data is on.'); const on = !db.notifying('team'); await db.notifications('team', on); toast(on ? 'This browser now gets notifications.' : 'Turned off.'); d.close(); }) }, db.notifying('team') ? 'Turn Notifications Off Here' : 'Notifications in This Browser'),
+    window.glowInstall && h('button.ghost', { onclick: async () => { const p = window.glowInstall; window.glowInstall = null; d.close(); await p.prompt(); } }, 'Install on This Device'),
     h('p', {}, 'Routes, photos, looks and sign-ins are managed in the iPhone and Mac app.'),
     h('button.ghost.bad', { onclick: run(async () => { if (db.notifying('team')) await db.notifications('team', false).catch(() => {}); await db.signOut(); d.close(); redraw(); }) }, state.demo ? 'Leave Sample Data' : 'Sign Out'));
 }

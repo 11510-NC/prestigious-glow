@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  // ---- Customer reviews: add real ones here ----
-  // The reviews section stays completely hidden while this list is empty.
+  // ---- Customer reviews ----
+  // They come from the app: the owner approves them there (live.js fills this list).
   // Only add words a real customer actually gave you, with their permission.
   // Each entry has this shape:
   //   {
@@ -215,6 +215,9 @@
     });
   }
 
+  // The approved reviews arrive from the server once (live.js).
+  doc.addEventListener('glow-reviews', function (e) { if (!REVIEWS.length) { REVIEWS.push.apply(REVIEWS, e.detail); safe(initReviews); } });
+
   /* =========================================================
      D. Reviews carousel (renders nothing while REVIEWS is empty)
      ========================================================= */
@@ -229,7 +232,7 @@
     });
     var view = section.querySelector('[data-growth-reviews-view]');
     var track = section.querySelector('[data-growth-reviews-track]');
-    if (!items.length || !view || !track) { section.hidden = true; return; }
+    if (!items.length || !view || !track) return;
 
     var nav = section.querySelector('[data-growth-reviews-nav]');
     var dotsBox = section.querySelector('[data-growth-reviews-dots]');
@@ -243,6 +246,14 @@
       li.setAttribute('aria-roledescription', 'slide');
       li.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + items.length);
       li.innerHTML = QUOTE_SVG;
+      if (r.stars >= 1 && r.stars <= 5) {
+        var stars = doc.createElement('div');
+        stars.className = 'growth-review-stars';
+        stars.setAttribute('role', 'img');
+        stars.setAttribute('aria-label', r.stars + ' of 5 stars');
+        stars.textContent = '★★★★★☆☆☆☆☆'.slice(5 - r.stars, 10 - r.stars);
+        li.appendChild(stars);
+      }
       var q = doc.createElement('blockquote');
       q.className = 'growth-review-text';
       q.textContent = r.text.trim();
