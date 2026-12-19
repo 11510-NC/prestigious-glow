@@ -200,6 +200,11 @@
   }
   input:focus, textarea:focus { outline: none; border-color: var(--sky-deep); box-shadow: 0 0 0 3px rgba(26,122,60,.18); }
   textarea { min-height: 120px; resize: vertical; }
+  .form-trap { position: absolute; left: -9999px; }
+  .quote-sent { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 48px 30px; text-align: center; display: grid; gap: 14px; justify-items: center; align-content: center; }
+  .quote-sent svg { color: var(--sky-deep); }
+  .quote-sent:focus { outline: none; }
+  form.quote button[disabled] { opacity: 0.6; cursor: wait; }
   .form-note { font-size: 0.82rem; color: var(--ink-soft); margin-top: 12px; }
   .info h3 { font-size: 1.15rem; margin-bottom: 10px; }
   .info p { color: var(--ink-soft); }
@@ -1371,10 +1376,26 @@
               <option>Move-in / move-out cleaning</option>
             </select>
           </div>
+          <div class="row2">
+            <div class="field"><label for="f-space">Space</label>
+              <select id="f-space" name="space"><option>Home</option><option>Office</option></select>
+            </div>
+            <div class="field"><label for="f-often">How often</label>
+              <select id="f-often" name="often"><option>One time</option><option>Weekly</option><option>Every two weeks</option><option>Monthly</option></select>
+            </div>
+          </div>
           <div class="field"><label for="f-msg">What are you looking for?</label><textarea id="f-msg" name="message" placeholder="Let us know the details, and we'll contact you with a quote."></textarea></div>
+          <div class="form-trap" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
           <button class="btn primary" type="submit">Send</button>
-          <p class="form-note" id="form-note" role="status" aria-live="polite">Pressing Send opens your email app with your request filled in.</p>
+          <p class="form-note" id="form-note" role="status" aria-live="polite">We'll contact you with a free quote before any work begins.</p>
+          <p class="form-note">What you send is only used to answer you and do the work. See our <a href="privacy.html">privacy policy</a>.</p>
         </form>
+        <div class="quote-sent" id="quote-sent" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>
+          <h3>Request sent</h3>
+          <p>Thank you! We'll get back to you with a free quote. Questions in the meantime? Call <a data-phone></a>.</p>
+          <button type="button" class="btn ghost" id="quote-again">Send another request</button>
+        </div>
 
         <div class="info">
           <div class="block">
@@ -1427,6 +1448,8 @@
       <a href="#gallery">Our Posts</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <a href="support.html">Help</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
   </div>
   <div class="wrap">
@@ -1468,31 +1491,71 @@
   });
   nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
 
-  const form = document.getElementById('quote'), note = document.getElementById('form-note');
-  form.addEventListener('submit', e => {
+  // Quote requests go straight to the business's app (its own Supabase project). This key is public by design: with it a
+  // visitor can only add a request, never read one.
+  const SERVER = 'https://lhtvmpbakgfpqbarpxbn.supabase.co', KEY = 'sb_publishable_tzot94NkEdBzaif5OTaBeg_TkKR0D_7';
+  const HEARD = ['Instagram', 'Facebook', 'Google', 'Friend or family', 'Yard sign', 'Flyer'];   // what a printed code may fill in (?heard=Yard%20sign)
+  const form = document.getElementById('quote'), note = document.getElementById('form-note'), sentBox = document.getElementById('quote-sent');
+  const NOTE = note.textContent, button = form.querySelector('[type=submit]');
+  const heard = HEARD.find(h => h === new URLSearchParams(location.search).get('heard'));
+  const newId = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  let id = newId();   // the same one on a second try, so a request that did arrive isn't added twice
+  const say = (text, bad) => { note.textContent = text; note.style.color = bad ? '#b3261e' : ''; };
+
+  function emailLink(d) {
+    const body = ['Name: ' + d.name, 'Email: ' + d.email, 'Phone: ' + d.phone, 'Address: ' + d.address, 'Space: ' + d.space, 'Service: ' + (d.service || 'Not sure yet'), 'How often: ' + d.often, '', d.message].join('\n');
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + (d.name || d.email)) + '&body=' + encodeURIComponent(body);
+  }
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(form));
-    if (!/^\S+@\S+\.\S+$/.test(d.email || '')) {
-      note.textContent = 'Please enter your email address so we can reply.';
-      note.style.color = '#b3261e';
+    if (button.disabled) return;
+    const d = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+    if (d.site) return;   // only a robot fills that in
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) {
+      say('Please enter your email address so we can reply.', true);
       form.email.setAttribute('aria-invalid', 'true');
       form.email.focus();
       return;
     }
-    const body = [
-      'Name: ' + (d.name || ''),
-      'Email: ' + d.email,
-      'Phone: ' + (d.phone || ''),
-      'Address: ' + (d.address || ''),
-      'Service: ' + (d.service || 'Not sure yet'),
-      '',
-      d.message || ''
-    ].join('\n');
-    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + (d.name || d.email)) + '&body=' + encodeURIComponent(body);
     form.email.removeAttribute('aria-invalid');
-    note.style.color = '';
-    note.textContent = 'Your email app should now be open with the request. Press send there to finish.';
+    // The plan from "Plan Your Clean", if it was added to the message and still matches the form.
+    let plan = {};
+    try { plan = d.message.includes('--- My cleaning plan ---') && JSON.parse(form.dataset.plan || '{}') || {}; } catch (err) { /* the words are in the message anyway */ }
+    const office = d.space === 'Office', same = plan.space === d.space;
+    const services = [...new Set([...(same && plan.services || []), d.service].filter(Boolean))];
+    const row = {
+      id, name: (d.name || d.email).slice(0, 120), email: d.email.slice(0, 200), phone: d.phone.slice(0, 40), address: d.address.slice(0, 300),
+      space: d.space, frequency: d.often, services, message: d.message.slice(0, 4000), source: 'website'
+    };
+    if (same && !office && Number.isInteger(plan.bedrooms)) { row.bedrooms = plan.bedrooms; row.bathrooms = plan.bathrooms; }
+    if (same && office && plan.size) row.office_size = plan.size;
+    if (heard) row.heard = heard;
+
+    button.disabled = true; button.textContent = 'Sending…'; say(NOTE);
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    let problem = '';
+    try {
+      const res = await fetch(SERVER + '/rest/v1/quote_requests', { method: 'POST', signal: stop.signal,
+        headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      const why = res.ok ? {} : await res.json().catch(() => ({}));
+      // 23505: this very request is already there (the first try did arrive).
+      if (!res.ok && why.code !== '23505') problem = why.code === '54000' ? why.message : "Your request couldn't be sent.";
+    } catch (err) { problem = "Your request couldn't be sent. Please check your connection."; }
+    clearTimeout(timer);
+    button.disabled = false; button.textContent = 'Send';
+    if (problem) {
+      say(problem + ' You can try again, or ', true);
+      const a = document.createElement('a'); a.href = emailLink(d); a.textContent = 'send it by email';
+      note.append(a, '.');
+      return;
+    }
+    form.hidden = true; sentBox.hidden = false; sentBox.focus({ preventScroll: true });
+    sentBox.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    form['message'].value = ''; delete form.dataset.plan; id = newId();
   });
+  document.getElementById('quote-again').addEventListener('click', () => { sentBox.hidden = true; form.hidden = false; say(NOTE); form.elements.service.focus(); });
+  form.elements.service.addEventListener('change', () => { if (form.elements.service.value === 'Office Package') form.elements.space.value = 'Office'; });
 
   // Service links preselect the form's service
   // (delegated, so links that modules add later are covered too)
@@ -1501,7 +1564,7 @@
     const sel = document.getElementById('f-service');
     if (!a || !sel) return;
     const want = a.dataset.service;
-    if ([...sel.options].some(o => o.value === want)) sel.value = want;
+    if ([...sel.options].some(o => o.value === want)) { sel.value = want; sel.dispatchEvent(new Event('change', { bubbles: true })); }
   });
 
   // Scroll reveal
@@ -1524,7 +1587,7 @@
 </script>
 <script src="clips.js" defer onerror="var c=document.getElementById('clips');if(c)c.classList.add('clips-failed')"></script>
 <script src="compare.js" defer></script>
-<script src="planner.js" defer></script>
+<script src="planner.js?v=2" defer></script>
 <script src="wipe.js" defer></script>
 <script src="growth.js" defer></script>
 <script src="story.js" defer></script>

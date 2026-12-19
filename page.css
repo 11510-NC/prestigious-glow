@@ -1,0 +1,48 @@
+/* The privacy and help pages, in the website's colours. */
+:root {
+  --ink: #0b3d1e;
+  --ink-soft: #4b6455;
+  --sky: #bfe0c8;
+  --sky-pale: #eef7f0;
+  --sky-deep: #1a7a3c;
+  --paper: #ffffff;
+  --line: #d6e6da;
+  --gold: #c9a14a;
+  --radius: 18px;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+[hidden] { display: none !important; }
+h1, h2 { font-family: 'Fraunces', Georgia, serif; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 10px; }
+h2 { font-size: 1.35rem; margin: 38px 0 10px; }
+main.wrap { max-width: 780px; padding-top: 48px; padding-bottom: 64px; }
+main p, main li { color: var(--ink-soft); }
+main p + p { margin-top: 12px; }
+main ul { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+main a { color: var(--sky-deep); font-weight: 500; }
+main strong { color: var(--ink); }
+.lead { font-size: 1.05rem; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+header img { height: 52px; width: auto; }
+.back { font-size: 0.92rem; font-weight: 500; }
+.contact-card { background: var(--sky-pale); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-top: 24px; display: grid; gap: 6px; }
+footer { background: var(--ink); color: #fff; font-size: 0.88rem; padding: 26px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+footer nav { display: flex; gap: 20px; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }

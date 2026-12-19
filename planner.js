@@ -357,6 +357,16 @@
       fire(msg, 'input');
     }
 
+    // The same plan for the form's own boxes and for the app.
+    if (form) {
+      var spaceBox = document.getElementById('f-space'), oftenBox = document.getElementById('f-often');
+      if (spaceBox) spaceBox.value = spaceText() === 'Office' ? 'Office' : 'Home';
+      if (oftenBox && state.freq) oftenBox.value = state.freq;
+      form.dataset.plan = JSON.stringify(state.space === 'office'
+        ? { space: 'Office', services: state.services, size: state.size }
+        : { space: 'Home', services: state.services, bedrooms: state.beds, bathrooms: state.baths + 1 });   // Studio counts as 0
+    }
+
     if (els.status) {
       els.status.textContent = form
         ? 'Added to the quote form. Add your name and email, then press Send.'
