@@ -131,9 +131,16 @@ function invoice(j, redraw) {
   const c = who(j.client_id), s = state.settings || {}, owes = due(j), exact = (x) => (x < 0 ? '−' : '') + (Math.abs(x) / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
   const line = (a, b, cls = '') => h('div.line' + cls, {}, h('span', {}, a), h('b', {}, b)), long = (d) => new Date(d).toLocaleDateString('en-US', { dateStyle: 'long' });
   const pay = [s.pay_link && ['Card', s.pay_link], s.venmo && ['Venmo', '@' + s.venmo.replace(/^@/, '')], s.cash_app && ['Cash App', '$' + s.cash_app.replace(/^\$/, '')], s.zelle && ['Zelle', s.zelle]].filter(Boolean);
-  const d = sheet(`Invoice PG-${j.invoice_no}`, h('div.paper', {}, h('img', { src: 'icons/logo.png', alt: SITE.name, width: 170 }), h('p', {}, `${SITE.phone} · ${SITE.email}`), h('p', {}, h('b', {}, c?.name || 'Client'), h('br'), c?.address || ''), line('Issued', long(new Date())), line('Service date', long(j.date)), h('hr'),
-      line(what(j.services), exact(j.price || 0)), j.add_ons.map((a) => line(a.name, exact(a.off ? -a.price : a.price))), h('hr'), line('Total', exact(total(j))), j.deposit ? line('Deposit paid', exact(-j.deposit)) : null, j.amount_paid ? line('Paid', exact(-j.amount_paid)) : null, line('Balance due', owes ? exact(owes) : 'Paid in full', '.strong'),
-      owes && pay.length ? [h('h3', {}, 'How to pay'), pay.map(([a, b]) => line(a, b))] : null, h('p', {}, `Thank you for choosing ${SITE.name}!`)),
+  const day = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), by = (...a) => { const t = a.filter(Boolean).join(', '); return t ? ` (${t})` : ''; };
+  const d = sheet(`Invoice PG-${j.invoice_no}`, h('div.paper', {},
+      h('div.paperhead', {}, h('img', { src: 'icons/logo.png', alt: SITE.name }), h('div', {}, h('b', {}, 'Invoice'), h('span', {}, `PG-${j.invoice_no}`))),
+      h('div.paperstrip', {}, [['Issued', long(new Date())], ['Service date', long(j.date)], ['Total', exact(total(j))]].map(([a, b]) => h('div', {}, h('small', {}, a), h('b', {}, b)))),
+      h('div.paperbody', {}, h('div.paperto', {}, h('small', {}, 'Bill to'), h('b', {}, c?.name || 'Client'), [c?.address, c?.phone, c?.email].filter(Boolean).map((t) => h('span', {}, t))),
+        h('div.papertable', {}, h('div.papertop', {}, h('small', {}, 'Description'), h('small', {}, 'Amount')), line(what(j.services), exact(j.price || 0)), j.add_ons.map((a) => line(a.name, exact(a.off ? -a.price : a.price), a.off ? '.off' : ''))),
+        h('div.paperend', {}, owes && pay.length ? h('div.paperpay', {}, h('small', {}, 'How to pay'), pay.map(([a, b]) => h('div', {}, h('span', {}, a), h('b', {}, b)))) : h('div'),
+          h('div.papersum', {}, line('Total', exact(total(j)), '.strong'), j.deposit ? line('Deposit paid' + by(j.deposit_method, j.deposit_at && day(j.deposit_at)), exact(-j.deposit)) : null, j.amount_paid ? line('Paid' + by(j.payment_method), exact(-j.amount_paid)) : null,
+            owes ? h('div.paperdue', {}, h('span', {}, 'Balance due'), h('b', {}, exact(owes))) : h('div.paperdue.paid', {}, h('b', {}, '✓ Paid in full'))))),
+      h('div.paperfoot', {}, h('b', {}, `Thank you for choosing ${SITE.name}!`), h('span', {}, `Questions about this invoice? Call or text ${SITE.phone} or email ${SITE.email}.`), h('small', {}, `${SITE.name} · ${SITE.city}`))),
     h('div.row.noprint', {}, h('button.primary', { onclick: () => window.print() }, 'Print or Save as PDF'),
       h('button.ghost', { onclick: run(async () => { const all = total(j), on = !j.paid; await db.patch('jobs', j.id, { paid: on, amount_paid: on ? Math.max(0, all - (j.deposit || 0)) : null, ...(on ? {} : { payment_method: null }) }); d.close(); toast(on ? 'Marked paid' : 'Marked unpaid'); redraw(); }) }, j.paid ? 'Mark Unpaid' : 'Mark Paid'), h('button.ghost', { onclick: () => { d.close(); visit(j, redraw); } }, 'Edit Visit')));
 }

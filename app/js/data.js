@@ -17,7 +17,7 @@ async function send(method, path, body, { auth = true, headers = {}, raw = false
   let res;
   try {
     res = await fetch(`${URL_BASE}/${path}`, { method, body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
-      headers: { apikey: KEY, Authorization: `Bearer ${bearer}`, 'Content-Type': raw ? 'image/jpeg' : 'application/json', ...headers } });
+      headers: { apikey: KEY, Authorization: `Bearer ${bearer}`, ...(body === undefined ? {} : { 'Content-Type': raw ? 'image/jpeg' : 'application/json' }), ...headers } });
   } catch { throw new Error("Can't reach the server. Check your internet connection."); }
   if (res.status === 401 && auth && !token && session && again && await refresh()) return send(method, path, body, { auth, headers, raw }, false);
   const type = res.headers.get('content-type') || '';
@@ -117,7 +117,12 @@ export async function insert(table, row) {
   return row;
 }
 export async function remove(table, id) {
+  // Its photos go too, also the ones added on a phone since this page loaded.
+  const owners = table === 'clients' ? state.jobs.filter((j) => j.client_id === id).map((j) => j.id) : ['quote_requests', 'jobs'].includes(table) ? [id] : [];
+  const source = table === 'quote_requests' ? 'quote_requests' : 'jobs', bucket = table === 'quote_requests' ? 'request-photos' : 'visit-photos';
+  const photos = state.demo || !owners.length ? [] : (await send('GET', `rest/v1/${source}?select=id,photos&id=in.(${owners.join(',')})`)).flatMap((r) => r.photos.map((n) => `${bucket}/${r.id}/${n}.jpg`));
   if (!state.demo) await send('DELETE', `rest/v1/${table}?id=eq.${id}`);
+  for (const p of photos) await send('DELETE', `storage/v1/object/${p}`).catch(() => {});
   const k = LIST[table] || table;
   state[k] = state[k].filter((x) => x.id !== id);
   if (table === 'clients') state.jobs = state.jobs.filter((j) => j.client_id !== id);
