@@ -274,7 +274,7 @@
 <link rel="stylesheet" href="wipe.css">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="finish.css">
-<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="live.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -358,6 +358,14 @@
       </ul>
     </div>
   </div>
+  <script>
+    // Phones and narrow windows: banner, wave and these four first, then the headline (order in live.css). Side by side on wide ones.
+    (function () {
+      var hero = document.querySelector('.hero'), strip = document.querySelector('.strip'), narrow = matchMedia('(max-width: 860px)');
+      function place() { if (narrow.matches) hero.appendChild(strip); else hero.after(strip); }
+      place(); narrow.addEventListener('change', place);
+    })();
+  </script>
 
   <section id="about">
     <div class="wrap">
@@ -1599,7 +1607,7 @@
     const io3 = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); }); upd(); }, { rootMargin: '-60px 0px -76px 0px' });
     document.querySelectorAll('main a.btn[href="#quote"]').forEach(a => { if (!a.closest('.hero') && !a.closest('#contact')) io3.observe(a); });
     const io2 = new IntersectionObserver(es => { es.forEach(e => { seen[e.target.dataset.zone] = e.isIntersecting; }); upd(); });
-    const hero = document.querySelector('.hero'), contact = document.getElementById('contact');
+    const hero = document.querySelector('.hero .cta'), contact = document.getElementById('contact');   // the bar stands in for the top buttons while they're off screen
     hero.dataset.zone = 'hero'; contact.dataset.zone = 'form';
     io2.observe(hero); io2.observe(contact);
   }

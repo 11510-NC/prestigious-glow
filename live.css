@@ -25,3 +25,16 @@ dialog.sheet article { border-top: 1px solid var(--line); padding-top: 14px; } d
 dialog.sheet label.field { margin: 0; } dialog.sheet label.field span { display: block; margin-bottom: 6px; } dialog.sheet .form-note { margin: 0; }
 .pick { display: flex; gap: 4px; } .pick button { border: 0; background: none; font-size: 2.1rem; line-height: 1; color: #a87b1c; cursor: pointer; min-width: 44px; min-height: 44px; padding: 0; }
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 99; max-width: 90vw; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: #fff; box-shadow: 0 10px 30px rgba(11, 61, 30, .3); } .toast.bad { background: #b3261e; }
+
+/* Narrow: the banner, the wave and the four checkmarks, then the headline and buttons on white. */
+@media (max-width: 860px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero .wrap { display: contents; }
+  .hero .hero-art { order: 1; position: relative; z-index: 1; margin: clamp(16px, 3.6vw, 28px) 20px 0; }
+  .hero .hero-swoosh { order: 2; position: relative; z-index: 1; bottom: auto; height: clamp(46px, 13vw, 110px); margin: 4px 0 -1px; }
+  .hero .strip { order: 3; box-shadow: none; margin-bottom: -1px; }
+  .hero .strip .wrap { display: block; padding-top: 0; padding-bottom: 0; }
+  .hero .strip ul { padding: 8px 0 12px; gap: 10px 14px; }
+  .hero > .wrap > :first-child { order: 4; position: relative; z-index: 1; background: #fff; padding: 18px 20px 44px; }
+}
+@media (max-width: 480px) { .hero .strip li { font-size: .86rem; line-height: 1.35; } .hero h1 { font-size: 2rem; } .hero p.lead { margin-top: 12px; } .hero .cta { margin-top: 18px; } .promo { font-size: .8rem; } }
