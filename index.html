@@ -134,12 +134,6 @@
   .package .btn { background: var(--sky); color: var(--ink); }
   .package .btn:hover { background: #fff; }
 
-  /* Highlights strip */
-  .strip { background: var(--paper); border-bottom: 1px solid var(--line); }
-  .strip ul { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .strip li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 0.95rem; }
-  .strip svg { width: 22px; height: 22px; flex: none; color: var(--sky-deep); }
-
   /* Service extras */
   .card .more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: 0.9rem; color: var(--sky-deep); text-decoration: none; }
   .card .more:hover { text-decoration: underline; }
@@ -230,7 +224,6 @@
     .grid3, .services, .contact { grid-template-columns: 1fr; }
     .package { grid-template-columns: 1fr; }
     section { padding: 60px 0; }
-    .strip ul { grid-template-columns: 1fr 1fr; }
     .band { padding: 60px 0; }
     .band .wrap { grid-template-columns: 1fr; }
     .quote-bar {
@@ -274,7 +267,7 @@
 <link rel="stylesheet" href="wipe.css">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="finish.css">
-<link rel="stylesheet" href="live.css?v=3">
+<link rel="stylesheet" href="live.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -337,9 +330,17 @@
         </div>
         <p class="hero-phone" data-phone-wrap hidden>Or call <a data-phone></a></p>
       </div>
-      <figure class="hero-art">
-        <img src="banner.png" alt="Prestigious Glow Cleaning" width="975" height="280" fetchpriority="high">
-      </figure>
+      <div class="hero-side">
+        <figure class="hero-art">
+          <img src="banner.png" alt="Prestigious Glow Cleaning" width="975" height="280" fetchpriority="high">
+        </figure>
+        <ul class="hero-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Free quotes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Customized cleaning plans</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Homes &amp; offices</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Open Monday to Saturday</li>
+        </ul>
+      </div>
     </div>
     <svg class="hero-swoosh" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 70C240 20 480 10 760 46s480 44 680-16v80H0z" fill="#5fae6e"/>
@@ -347,25 +348,6 @@
       <path d="M0 104C280 62 560 54 840 80s440 26 600-2v32H0z" fill="#ffffff"/>
     </svg>
   </div>
-
-  <div class="strip">
-    <div class="wrap">
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Free quotes</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Customized cleaning plans</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Homes &amp; offices</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Open Monday to Saturday</li>
-      </ul>
-    </div>
-  </div>
-  <script>
-    // Phones and narrow windows: banner, wave and these four first, then the headline (order in live.css). Side by side on wide ones.
-    (function () {
-      var hero = document.querySelector('.hero'), strip = document.querySelector('.strip'), narrow = matchMedia('(max-width: 860px)');
-      function place() { if (narrow.matches) hero.appendChild(strip); else hero.after(strip); }
-      place(); narrow.addEventListener('change', place);
-    })();
-  </script>
 
   <section id="about">
     <div class="wrap">
@@ -1593,6 +1575,12 @@
     const want = a.dataset.service;
     if ([...sel.options].some(o => o.value === want)) { sel.value = want; sel.dispatchEvent(new Event('change', { bubbles: true })); }
   });
+
+  // Phones: while the big banner is on screen the small logo above it steps aside for the open / closed badge.
+  if ('IntersectionObserver' in window) {
+    const bar = document.querySelector('header.site');
+    new IntersectionObserver(es => bar.classList.toggle('at-banner', es[es.length - 1].isIntersecting), { rootMargin: '-70px 0px 0px 0px', threshold: 0.35 }).observe(document.querySelector('.hero-art'));
+  }
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('.section-head, .card, .faq details, .band .wrap, form.quote, .info');
