@@ -2,8 +2,7 @@
 export const SITE = {
  "name": "Prestigious Glow Cleaning",
  "city": "Charlotte, North Carolina",
- "phone": "(980) 998-0665",
- "alt": "(516) 469-2872",
+ "phone": "(516) 469-2872",
  "email": "Prestigiousglow1@gmail.com",
  "hours": [
   [

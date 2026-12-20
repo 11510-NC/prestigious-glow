@@ -1,5 +1,5 @@
 // Keeps the app's own files so it opens offline. Server data is never cached. Bump VERSION with every release.
-const VERSION = 'glow-web-2.1.0';
+const VERSION = 'glow-web-2.1.1';
 const FILES = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'icons/logo.png', 'icons/icon-192.png', ...['app', 'ui', 'data', 'site', 'team'].map((f) => `js/${f}.js`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('glow-web-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
